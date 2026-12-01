@@ -1,0 +1,22 @@
+# 密钥与本地环境（绝对不要提交）
+.env
+.env.*
+
+# 数据与结果（原始 EEG、音频、结果表都不进仓库）
+data/
+results/
+docs/
+materials/
+*.mat
+*.mp3
+*.wav
+*.npy
+
+# 运行产物与缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.vscode/
+outputs/
+callbacks/
