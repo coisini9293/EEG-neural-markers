@@ -4,15 +4,17 @@
 
 当前规划：[`docs/补充实验阶段相关/新方案_主观为主_脑电为辅.md`](docs/补充实验阶段相关/新方案_主观为主_脑电为辅.md)（2026-11-29 草案）。网站主观评分约 600 人为主，脑电约 24 人为辅。标题、受试者人群和伦理批准时间还有待定，见该文件第二节。
 
-计算机课题（Stephen，个体化音乐生成与脑电反馈）：设计原文是 `docs/计算机课题_Stephen/Stephen_个体化音乐生成与脑电反馈创新设计.docx`，实验固定稿是 [`docs/计算机课题_Stephen/Stephen_实验方案固定稿_v1.md`](docs/计算机课题_Stephen/Stephen_实验方案固定稿_v1.md)（2026-11-30，逐条溯源原设计；原设计没规定的项目列在固定稿第 12 节，补齐前不开始对应实验）。固定稿里的结构化后端写作 Music ControlNet，但它没有官方代码和权重，目前无法运行，处理办法见固定稿第 0 节。真人实验的生成后端仍是 Suno `V5_5`。
+计算机课题（Stephen，个体化音乐生成与脑电反馈）：设计原文是 `docs/音乐生成优化实验/Stephen_个体化音乐生成与脑电反馈创新设计.docx`，实验固定稿是 [`docs/音乐生成优化实验/Stephen_实验方案固定稿_v1.md`](docs/音乐生成优化实验/Stephen_实验方案固定稿_v1.md)（2026-11-30，逐条溯源原设计；原设计没规定的项目列在固定稿第 12 节，补齐前不开始对应实验）。固定稿里的结构化后端写作 Music ControlNet，但它没有官方代码和权重，目前无法运行，处理办法见固定稿第 0 节。真人实验的生成后端仍是 Suno `V5_5`。
 
-自采脑电的当前数字以 `results/self_eeg_20261125/` 为准（2026-11-25 统一重算）。`zzz/results/` 里的旧表已经作废，不要把 21/27、6/9、旧 Wilcoxon 和旧 W1 抄进新稿。
+自采脑电的当前数字以 `results/self_eeg_20261125/` 为准（本地结果，2026-11-25 统一重算）。`zzz/results/`（仅本地）里的旧表已经作废，不要把 21/27、6/9、旧 Wilcoxon 和旧 W1 抄进新稿。
 
-实验一 SVM 的当前数字以 `results/svm_retrain_20261126/` 为准。留一记录的五分类准确率是 20.7%（平衡准确率 13.9%），低于「始终猜游戏」的 50%。同一划分下线性 SVM、径向基 SVM、逻辑回归、随机森林的准确率是 20.8%、21.5%、23.5%、26.9%，见 `results/svm_model_compare_20261126/`。游戏只留 30 秒、五类数量拉平之后，线性 SVM 四次平均 19.0%。同一设定下径向基 SVM、逻辑回归、随机森林的平均准确率是 16.8%、20.7%、25.1%，随机森林最高，五类随机仍是 20%。见 `results/svm_balanced_game_20261126/model_compare_balanced.json`。原先 91.7% 来自把相邻秒随机拆开、并在测试秒上选 C，不能再引用。`docs/数据分析报告/阶段一/SVM结果分析.md` 里的 91.7% 和正式实验 62% 都是旧模型。
+实验一 SVM 的当前数字以 `results/svm_retrain_20261126/`（本地结果）为准。留一记录的五分类准确率是 20.7%（平衡准确率 13.9%），低于「始终猜游戏」的 50%。同一划分下线性 SVM、径向基 SVM、逻辑回归、随机森林的准确率是 20.8%、21.5%、23.5%、26.9%，见 `results/svm_model_compare_20261126/`（本地结果）。游戏只留 30 秒、五类数量拉平之后，线性 SVM 四次平均 19.0%。同一设定下径向基 SVM、逻辑回归、随机森林的平均准确率是 16.8%、20.7%、25.1%，随机森林最高，五类随机仍是 20%。见 `results/svm_balanced_game_20261126/model_compare_balanced.json`（本地结果）。原先 91.7% 来自把相邻秒随机拆开、并在测试秒上选 C，不能再引用。`docs/数据分析报告/阶段一/SVM结果分析.md` 里的 91.7% 和正式实验 62% 都是旧模型。
 
-实验三用 9 个人做音乐对静默的留人检验，数字在 `results/svm_exp3_20261126/`。差分熵的准确率是 50%（始终猜音乐是 75%），平衡准确率 51.9%，标签打乱后的 p 约 0.26。不能说明换一个人还能分开。
+实验三用 9 个人做音乐对静默的留人检验，数字在 `results/svm_exp3_20261126/`（本地结果）。差分熵的准确率是 50%（始终猜音乐是 75%），平衡准确率 51.9%，标签打乱后的 p 约 0.26。不能说明换一个人还能分开。
 
 环境用 conda 的 `py11`。
+
+> **GitHub 上的范围**：仓库只放代码、文档和报告。原始数据（`data/`）、结果（`results/`、`zzz/`）、论文与比赛材料（`materials/`）、Suno 生成的音频与压缩包（`suno/`、`data/archives/`）都在 `.gitignore` 里，只保存在本地。文中提到这些路径的地方，在 GitHub 上打不开。
 
 ## 目录
 
@@ -32,7 +34,7 @@ results/
   suno_acoustic_audit/     声学测量（没有重跑，测的是响度归一化之前的文件）
 materials/            比赛材料和当前论文。docs/材料 指向这里
 docs/                 设计说明、论文稿件、分析报告，按内容分文件夹，索引见 docs/README.md
-zzz/                  已淘汰的分析结果。说明见 zzz/README.md
+zzz/                  已淘汰的分析结果（仅本地，未上传）
 ```
 
 ## 项目规定
@@ -120,7 +122,7 @@ python3 code/analysis/pack_exp2_suno_music.py
 
 目前状态：脚本和测试已就绪；探针批（每格 2 个任务 × 4 格 = 8 个任务 = 16 首）已于 2026-12-01 跑完，花 96 点（余额 1034 → 938）。探针批是预测试，不计入正式每格 6 首。结果：16 首里只有 2 首终判通过（T2D1、T2D2 各 1），T1 两格 0/8；11 首被判倍速（T1 测到约 118–122 BPM，T2 测到约 160–170 BPM），2 首速度偏出框（82.7 BPM），1 首太短（58 s）。原始 P90−P10 全落在 6.6–9.7 dB，都在 D1 框里，所以 D2 一律要走包络路径。人声、配器已由用户口头确认没有问题（未按首留痕，清单里记为 `user_stated_ok`）。
 
-**备乐结果（2026-12-01）**：结论是提示词控制不了速度、时长和力度，所以只用后处理控制力度（D），速度和时长靠筛选。用全部已生成曲目（探针 16 + 历史去重 279 = 295 首）备乐：（补跑前 T1D1 5/6、T1D2 3/6，补跑后见下）。**T1 提示词试验与补满（2026-12-01）**：历史上只有 T1R3B1D3 写法（稳定规整重复律动 + 暗暖低音区）出过 60 BPM 曲目（6/28，其余 T1 写法 0/34），据此改成提示词 v2（探针提示词 + 稳定均匀脉冲 + 暗暖低音区，`--prompt-version v2`）。probe2（4 次提交）8 首里 2 首进 T1 框；probe3（8 次提交，只写 T1D2 力度意图）16 首里 7 首进 T1 框，两轮共花 144 点，余额 794，T1D1、T1D2 补到 6/6，**四格都已 6/6**，同源力度对 T1=6、T2=15，近包络速度对 D1=5、D2=4。v2 比 ACE 句子多了节奏和音色两句，属于偏离，需在冻结配置里写明。命令：`generate_suno_formal.py --run --stage probe3 --prompt-version v2 --cells T1D2 --limit 8`，后处理 `suno_postprocess.py --stage probe3 --both-d --allow-loop`，选格 `suno_prepare_select.py --stage pool probe2 probe3`。曲长按用户 2026-12-01 的决定放宽（长曲裁到整小节、短曲从第一拍起取整数小节循环到 60.0 s，每首日志记录循环单元和重复次数；这偏离了规定第17、116条原文），循环对 T1 没有帮助，T1 是靠补跑 v2 提示词补满的。成品在 `suno/ready/`（压缩包 `data/archives/suno_ready_music_20261201.zip`），逐首清单 `suno/ready/ready_manifest.csv`。报告是 `docs/实验报告/实验A_Suno台架阶段性报告_20261201.docx`（生成脚本 `docs/zzz/_make_suno_report.py`，用 py11 跑）。历史曲目的提示词不是冻结模板，点数没有逐首记录，所以和探针批分开统计，不混成本分母。Suno 专属项（截取规则、漂移阈值、计费三参数）的建议值写在报告第九节，尚未冻结。
+**备乐结果（2026-12-01）**：结论是提示词控制不了速度、时长和力度，所以只用后处理控制力度（D），速度和时长靠筛选。用全部已生成曲目（探针 16 + 历史去重 279 = 295 首）备乐：（补跑前 T1D1 5/6、T1D2 3/6，补跑后见下）。**T1 提示词试验与补满（2026-12-01）**：历史上只有 T1R3B1D3 写法（稳定规整重复律动 + 暗暖低音区）出过 60 BPM 曲目（6/28，其余 T1 写法 0/34），据此改成提示词 v2（探针提示词 + 稳定均匀脉冲 + 暗暖低音区，`--prompt-version v2`）。probe2（4 次提交）8 首里 2 首进 T1 框；probe3（8 次提交，只写 T1D2 力度意图）16 首里 7 首进 T1 框，两轮共花 144 点，余额 794，T1D1、T1D2 补到 6/6，**四格都已 6/6**，同源力度对 T1=6、T2=15，近包络速度对 D1=5、D2=4。v2 比 ACE 句子多了节奏和音色两句，属于偏离，需在冻结配置里写明。命令：`generate_suno_formal.py --run --stage probe3 --prompt-version v2 --cells T1D2 --limit 8`，后处理 `suno_postprocess.py --stage probe3 --both-d --allow-loop`，选格 `suno_prepare_select.py --stage pool probe2 probe3`。曲长按用户 2026-12-01 的决定放宽（长曲裁到整小节、短曲从第一拍起取整数小节循环到 60.0 s，每首日志记录循环单元和重复次数；这偏离了规定第17、116条原文），循环对 T1 没有帮助，T1 是靠补跑 v2 提示词补满的。成品在 `suno/ready/`（压缩包 `data/archives/suno_ready_music_20261201.zip`），逐首清单 `suno/ready/ready_manifest.csv`。报告是 `docs/实验报告/实验A_Suno台架阶段性报告_20261201.docx`（生成脚本未上传，仅在本地）。历史曲目的提示词不是冻结模板，点数没有逐首记录，所以和探针批分开统计，不混成本分母。Suno 专属项（截取规则、漂移阈值、计费三参数）的建议值写在报告第九节，尚未冻结。
 
 ```bash
 # 全部曲目备乐流程（在探针批之后；stage 名 pool，hist 是第一轮不允许循环的旧结果）
@@ -130,8 +132,10 @@ for s in 0 1 2 3; do conda run --no-capture-output -n exp2music python code/suno
 conda run -n exp2music python code/suno_bench/suno_prepare_run.py --merge
 conda run -n exp2music python code/suno_bench/suno_prepare_select.py    # 每格取前 6、配对、写 suno/ready/
 conda run -n exp2music python code/suno_bench/suno_report_figs.py       # 报告图
-conda run -n py11 python docs/zzz/_make_suno_report.py                  # 报告 docx
-```测量、包络和冻结值全部复用 `ace_step/scripts/`（不改动），Suno 提示词 = ACE 的 caption 原句 + 速度/拍号/调性/力度意图。点数兑美元价格未知，汇总只给点数。
+# 报告 docx 的生成脚本 docs/zzz/_make_suno_report.py 未上传，仅本地可用
+```
+
+测量、包络和冻结值全部复用 `ace_step/scripts/`（不改动），Suno 提示词 = ACE 的 caption 原句 + 速度/拍号/调性/力度意图。点数兑美元价格未知，汇总只给点数。
 
 ```bash
 # 1. 只看计划、提示词和余额（不花点）
@@ -153,7 +157,7 @@ conda run -n exp2music python -m pytest code/tests/test_suno_prompt.py code/test
 `code/analysis/l9_full_analysis.py` 和 `code/analysis/make_paper_20261124_figs.py` 仍指向已归档的旧结果。重画论文图之前不要用它们生成新的正式数字。
 
 
-## ʵ��A�׶��Ա���
+## 实验A阶段性报告
 
-�� `docs/ʵ�鱨��/`���� ACE-Step ̨�ܱ��桢�˹����й�ѡ���븽������
+报告在 `docs/实验报告/`：ACE-Step 台架阶段性报告 `实验A_ACE-Step台架阶段性报告_20261201.docx`，Suno 台架阶段性报告 `实验A_Suno台架阶段性报告_20261201.docx`，人工听感说明与勾选表 `人工听感说明与勾选表.md`（勾选表 `人工听感勾选表.csv`），附件在 `docs/实验报告/附件/`。
 
