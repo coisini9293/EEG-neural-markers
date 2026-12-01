@@ -1,6 +1,10 @@
 # 密钥与本地环境（绝对不要提交）
 .env
 .env.*
+generation_bench/configs/ace_step_local.env
+
+# 本地旧工程整包归档（勿推送）
+zzz/
 
 # 数据与结果（原始 EEG、音频、结果表都不进仓库）
 data/
@@ -11,6 +15,16 @@ materials/
 *.mp3
 *.wav
 *.npy
+
+# ACE-Step 实验A运行产物
+ace_step/accept/
+ace_step/reject/
+ace_step/paired/
+ace_step/raw/
+ace_step/pre_d/
+ace_step/measures/
+ace_step/logs/
+generation_bench/outputs/
 
 # 运行产物与缓存
 __pycache__/

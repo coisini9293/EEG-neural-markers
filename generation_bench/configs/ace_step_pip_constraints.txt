@@ -1,0 +1,7 @@
+torch==2.14.0+cu130
+torchaudio==2.11.0+cu130
+torchvision==0.29.0+cu130
+transformers>=4.51.0,<4.58.0
+huggingface-hub>=0.34.0,<1.0
+diffusers==0.37.0
+torchao==0.16.0
