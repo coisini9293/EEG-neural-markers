@@ -122,9 +122,9 @@ def main() -> None:
         "Suno 臂尚未开跑，因此本报告是「单后端阶段性交付」，不得当作双后端对比的最终台架结论"
         "（规定第二节：不得只报告单一后端作为台架结论）。"
     )
-    bullet(doc, "已完成：ACE-Step 部署与冒烟；预试冻结（formal_allowed=true）；正式技术合格曲包；配对清单；成本时间账本。")
-    bullet(doc, "未完成：Suno 对照臂；AutoDL 同配置小时单价冻结；人工听感终检（人声/配器勾选仍待系统听评）。")
-    bullet(doc, "当前技术结论：ACE-Step 四格均达到「每格≥6个综合合格播放文件」工程数量；人听终检前不得升级为最终入库结论。")
+    bullet(doc, "已完成：ACE-Step 部署与冒烟；预试冻结；正式技术合格曲包；同源/近包络配对补齐；AutoDL 2.88元/小时成本核算；听感勾选表。")
+    bullet(doc, "未完成：Suno 对照臂；人工听感终检（人声/配器勾选仍待填写）。")
+    bullet(doc, "当前技术结论：ACE-Step 四格均达到「每格≥6个综合合格播放文件」，配对最低线已满足并补齐；人听终检前不得升级为最终入库结论。")
 
     doc.add_heading("二、交付物对照（第十七节）", level=1)
     add_table(
@@ -133,7 +133,7 @@ def main() -> None:
         [
             ["冻结配置一份", "已完成", "zzz/ace_step/logs/freeze.json；本文第三节摘要"],
             ["每格6个综合合格播放文件及失败/母版", "已完成（ACE-Step）", "accept/、reject/、raw/、pre_d/；zip包 ace_step_tech_pass_music_*.zip"],
-            ["配对集（同源D对、近包络速度对）", "部分达标", "同源D：T1=6、T2=5；近包络：D1=5、D2=5（目标各≥3对/档，近包络已满；同源T2差1对）"],
+            ["配对集（同源D对、近包络速度对）", "已达标并补齐", "同源D：T1=6、T2=6；近包络：D1=7、D2=5（均≥3对/档；已含补跑 master 3020）"],
             ["分后端六项表+并列对照", "ACE-Step已填；并列对照缺Suno", "本文第四节；金额列留空"],
             ["漂移表", "已完成（合格集）", "本文第五节"],
         ],
@@ -349,7 +349,12 @@ def main() -> None:
         f"近包络速度对（同D档、|ΔP90−P10|≤2 dB）：D1={SUMMARY['near_envelope_pairs']['D1']}，"
         f"D2={SUMMARY['near_envelope_pairs']['D2']}（规定：两力度档各至少3对）。",
     )
-    p(doc, "明细见 zzz/ace_step/paired/pairing_manifest.json。T2 同源对现为5（差1），因部分母版仅单侧 D 合格。")
+    p(
+        doc,
+        "明细见 zzz/ace_step/paired/pairing_manifest.json 与 docs/实验报告/附件/pairing_manifest.json。"
+        "T2 同源已于 2026-12-01 补跑 master Mformal_T2_s3020_e5b251ead1，现为 6 对。"
+        "人工听感勾选表见 docs/实验报告/人工听感勾选表.csv。",
+    )
 
     doc.add_heading("七、综合合格文件清单", level=1)
     pass_rows = []
@@ -393,7 +398,7 @@ def main() -> None:
     bullet(doc, "冻结并跑通 Suno 臂，补齐六项表的并列对照。")
     bullet(doc, "补齐人工听感：人声、配器短名单勾选；必要时更新综合合格集。")
     bullet(doc, "若后续需要预算控制，再单独设定预算上限；当前仅按 2.88 元/小时做事后核算。")
-    bullet(doc, "视需要再补 1 个 T2 同源 D 对，使同源配对完全对齐「每速度≥3对且更均衡」。")
+    bullet(doc, "完成人工听感勾选（vocal_human / instrumentation_human）后回写日志并更新合格集。")
     bullet(doc, "实验B/C 仅在选定正式后端后启动；不得混用未验收后端。")
 
     doc.add_heading("十一、附件索引", level=1)

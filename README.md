@@ -117,3 +117,9 @@ python3 code/analysis/pack_exp2_suno_music.py
 ```
 
 `code/analysis/l9_full_analysis.py` å’Œ `code/analysis/make_paper_20261124_figs.py` ä»æŒ‡å‘å·²å½’æ¡£çš„æ—§ç»“æœã€‚é‡ç”»è®ºæ–‡å›¾ä¹‹å‰ä¸è¦ç”¨å®ƒä»¬ç”Ÿæˆæ–°çš„æ­£å¼æ•°å­—ã€‚
+
+
+## ÊµÑéA½×¶ÎĞÔ±¨¸æ
+
+¼û `docs/ÊµÑé±¨¸æ/`£¨º¬ ACE-Step Ì¨¼Ü±¨¸æ¡¢ÈË¹¤Ìı¸Ğ¹´Ñ¡±íÓë¸½¼ş£©¡£
+
