@@ -3,13 +3,12 @@
 .env.*
 generation_bench/configs/ace_step_local.env
 
-# 本地旧工程整包归档（勿推送）
-zzz/
+# 本地旧工程整包归档（仅根目录；勿匹配 docs/zzz）
+/zzz/
 
-# 数据与结果（原始 EEG、音频、结果表都不进仓库）
+# 数据与结果（原始 EEG、音频、结果表都不进仓库；docs/ 技术规定需要入库）
 data/
 results/
-docs/
 materials/
 *.mat
 *.mp3
