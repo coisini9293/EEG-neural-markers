@@ -11,12 +11,13 @@ import json
 import sys
 from pathlib import Path
 
-ACE_SCRIPTS = Path(sys.argv[1])
-sys.path.insert(0, str(ACE_SCRIPTS))
+from _paths import ensure_paths
+
+ensure_paths()
 
 import numpy as np  # noqa: E402
 import run_expa as R  # noqa: E402  (reuses frozen helpers)
-from expa_measure import measure_file, drop_audio  # noqa: E402
+from expa_measure import load_mono, estimate_bpm, classify_half_double, frame_rms_db, p90_p10, integrated_lufs  # noqa: E402
 
 PROJECT = Path(__file__).resolve().parents[2]
 NORM = PROJECT / "data/exp2_v2_music/normalized"
@@ -34,8 +35,18 @@ for cell, label in cells.items():
     if not p.exists():
         continue
     t_label = "T1" if cell.startswith("T1") else "T2"
-    meas = measure_file(p, target_bpm=R.T_TARGETS[t_label])
-    rec = drop_audio(meas)
+    # Lightweight pass (BPM, P90-P10, LUFS, duration). pyin/key/HPSS are skipped here for speed;
+    # the full frozen measurement is run later on accepted candidates only.
+    a = load_mono(p)
+    y, sr = a["mono"], a["sr"]
+    bi = estimate_bpm(y, sr)
+    rec = {
+        "duration_sec": a["duration_sec"],
+        "bpm": float(bi["bpm"]),
+        "half_or_double_screen": classify_half_double(float(bi["bpm"]), R.T_TARGETS[t_label]),
+        "p90_p10": p90_p10(frame_rms_db(y, sr))["p90_p10"],
+        "lufs_integrated": integrated_lufs(y, sr),
+    }
     dur_ok = abs(rec["duration_sec"] - 60.0) <= 0.5
     m = {
         "master_id": f"hist_{cell}",

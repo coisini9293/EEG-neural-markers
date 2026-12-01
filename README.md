@@ -116,6 +116,40 @@ conda run -n exp2music python code/analysis/build_exp2_54_music.py
 python3 code/analysis/pack_exp2_suno_music.py
 ```
 
+**实验 A：Suno 臂（`code/suno_bench/`，规定见 `docs/实验A_Suno与ACE-Step生成控制台架技术规定.docx` V2.1）**
+
+目前状态：脚本和测试已就绪；探针批（每格 2 个任务 × 4 格 = 8 个任务 = 16 首）已于 2026-12-01 跑完，花 96 点（余额 1034 → 938）。探针批是预测试，不计入正式每格 6 首。结果：16 首里只有 2 首终判通过（T2D1、T2D2 各 1），T1 两格 0/8；11 首被判倍速（T1 测到约 118–122 BPM，T2 测到约 160–170 BPM），2 首速度偏出框（82.7 BPM），1 首太短（58 s）。原始 P90−P10 全落在 6.6–9.7 dB，都在 D1 框里，所以 D2 一律要走包络路径。人声、配器已由用户口头确认没有问题（未按首留痕，清单里记为 `user_stated_ok`）。
+
+**备乐结果（2026-12-01）**：结论是提示词控制不了速度、时长和力度，所以只用后处理控制力度（D），速度和时长靠筛选。用全部已生成曲目（探针 16 + 历史去重 279 = 295 首）备乐：（补跑前 T1D1 5/6、T1D2 3/6，补跑后见下）。**T1 提示词试验与补满（2026-12-01）**：历史上只有 T1R3B1D3 写法（稳定规整重复律动 + 暗暖低音区）出过 60 BPM 曲目（6/28，其余 T1 写法 0/34），据此改成提示词 v2（探针提示词 + 稳定均匀脉冲 + 暗暖低音区，`--prompt-version v2`）。probe2（4 次提交）8 首里 2 首进 T1 框；probe3（8 次提交，只写 T1D2 力度意图）16 首里 7 首进 T1 框，两轮共花 144 点，余额 794，T1D1、T1D2 补到 6/6，**四格都已 6/6**，同源力度对 T1=6、T2=15，近包络速度对 D1=5、D2=4。v2 比 ACE 句子多了节奏和音色两句，属于偏离，需在冻结配置里写明。命令：`generate_suno_formal.py --run --stage probe3 --prompt-version v2 --cells T1D2 --limit 8`，后处理 `suno_postprocess.py --stage probe3 --both-d --allow-loop`，选格 `suno_prepare_select.py --stage pool probe2 probe3`。曲长按用户 2026-12-01 的决定放宽（长曲裁到整小节、短曲从第一拍起取整数小节循环到 60.0 s，每首日志记录循环单元和重复次数；这偏离了规定第17、116条原文），循环对 T1 没有帮助，T1 是靠补跑 v2 提示词补满的。成品在 `suno/ready/`（压缩包 `data/archives/suno_ready_music_20261201.zip`），逐首清单 `suno/ready/ready_manifest.csv`。报告是 `docs/实验报告/实验A_Suno台架阶段性报告_20261201.docx`（生成脚本 `docs/zzz/_make_suno_report.py`，用 py11 跑）。历史曲目的提示词不是冻结模板，点数没有逐首记录，所以和探针批分开统计，不混成本分母。Suno 专属项（截取规则、漂移阈值、计费三参数）的建议值写在报告第九节，尚未冻结。
+
+```bash
+# 全部曲目备乐流程（在探针批之后；stage 名 pool，hist 是第一轮不允许循环的旧结果）
+conda run -n exp2music python code/suno_bench/suno_pool.py              # 去重成曲目池、统计可控性、预筛
+# 31 首预筛曲目的完整后处理，4 路并行（每路约 12 分钟），最后合并
+for s in 0 1 2 3; do conda run --no-capture-output -n exp2music python code/suno_bench/suno_prepare_run.py --shard $s --of 4 & done; wait
+conda run -n exp2music python code/suno_bench/suno_prepare_run.py --merge
+conda run -n exp2music python code/suno_bench/suno_prepare_select.py    # 每格取前 6、配对、写 suno/ready/
+conda run -n exp2music python code/suno_bench/suno_report_figs.py       # 报告图
+conda run -n py11 python docs/zzz/_make_suno_report.py                  # 报告 docx
+```测量、包络和冻结值全部复用 `ace_step/scripts/`（不改动），Suno 提示词 = ACE 的 caption 原句 + 速度/拍号/调性/力度意图。点数兑美元价格未知，汇总只给点数。
+
+```bash
+# 1. 只看计划、提示词和余额（不花点）
+conda run -n exp2music python code/suno_bench/generate_suno_formal.py --dry-run
+# 2. 确认后提交（花点；同一个任务不会重复提交，--resubmit 才会重发）
+conda run --no-capture-output -n exp2music python code/suno_bench/generate_suno_formal.py --run
+# 3. 后处理：解码→按小节线截 60 s→测量→T/D 判定→包络+单一增益→同源 D1/D2 配对
+conda run -n exp2music python code/suno_bench/suno_postprocess.py --stage probe
+# 4. 汇总：六项表（每格独立分母）、d_path 分列、漂移表、成本表
+conda run -n exp2music python code/suno_bench/suno_summary.py --stage probe
+# 5. 人工听评表：每首截开头/中段/结尾各 5 s，填人声与配器
+conda run -n exp2music python code/suno_bench/suno_listen_sheet.py --stage probe
+# 测试（含两个较慢的合成音频集成测试，约 2 分钟）
+conda run -n exp2music python -m pytest code/tests/test_suno_prompt.py code/tests/test_suno_postprocess.py code/tests/test_suno_summary.py -q
+```
+
+输出在 `suno/`（`raw/`、`accept/`、`reject/`、`paired/`、`logs/`、`listen/`）。人声、配器两列在人工听完之前一律写 `pending`，技术通过不包含这两项；Suno 专属的漂移阈值、截取规则（整小节、最接近 60 s、不淡出不循环）、计费三参数在探针之后再冻结。
+
 `code/analysis/l9_full_analysis.py` 和 `code/analysis/make_paper_20261124_figs.py` 仍指向已归档的旧结果。重画论文图之前不要用它们生成新的正式数字。
 
 
