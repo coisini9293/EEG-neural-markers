@@ -1,0 +1,13 @@
+{
+  "version": "RC12_MI_BRIDGE_V1_20261110",
+  "firmware": "UNCHANGED RC12",
+  "gain": 12,
+  "reference": "ear REF; AFz RLD",
+  "rld": "OFF",
+  "timing_profile": 2,
+  "hardware_tested": false,
+  "screen_physical_onset_measured": false,
+  "verification": "28 QC/control/GUI-gate tests + 8 MI analysis tests; prior Alpha raw replay; hidden GUI creation; fresh Windows Python3.11 offline installation from release ZIP passed",
+  "dependency_change": false,
+  "operation": "research pilot; not classification or clinical validation"
+}

@@ -1,0 +1,6 @@
+{
+  "closed_rest_seconds": 180,
+  "baseline_seconds": 30,
+  "allow_simulation": true,
+  "show_ready_dialog": false
+}

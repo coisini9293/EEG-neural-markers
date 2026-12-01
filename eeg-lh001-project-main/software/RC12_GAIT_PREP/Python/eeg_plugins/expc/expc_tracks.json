@@ -1,0 +1,797 @@
+{
+  "schema": "expc_tracks_v1",
+  "generated_at": "2026-12-01",
+  "source_package": "ace_step_tech_pass_music_20261201_114015",
+  "backend": "acestep-v15-xl-turbo",
+  "freeze_version": "V1.0-draft-20261201",
+  "prompt_x_rule": {
+    "x_T": "生成时写入的目标 BPM（T1=60，T2=80）",
+    "x_D": "目标力度档在实验A冻结配置中的 P90−P10 区间中心（D1=11.964723，D2=23.102366；来源 docs/实验报告/附件/freeze.md）"
+  },
+  "tracks": [
+    {
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3101_43f53cc01a",
+      "seed": 3101,
+      "sha256": "0a3e1d629b2c4b97fc79a7aa43feaeabcb1f952f9c21dd67766542c021153114",
+      "role": "calibration:R2",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 7.776842308081989,
+        "lufs": -23.500000000000007,
+        "peak_dbfs": -5.980737356030474,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3101_43f53cc01a_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "calibration:R2"
+    },
+    {
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3101_43f53cc01a",
+      "seed": 3101,
+      "sha256": "f08df7017558dfcd533cef6b25a0b759641fadfa8dcdc308fa50d090ca63157b",
+      "role": "calibration:R3",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 20.546678096085156,
+        "lufs": -23.50000000000001,
+        "peak_dbfs": -3.88901000824166,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3101_43f53cc01a_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "calibration:R3"
+    },
+    {
+      "file_id": "Mformal_T1_s3103_836fe81685_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3103_836fe81685",
+      "seed": 3103,
+      "sha256": "639f0d01c2ced16b7866ab90bc761032798bd3a5591fde6b3e8d091624873254",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 8.857530613437927,
+        "lufs": -23.500000000000007,
+        "peak_dbfs": -5.909336868267583,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3103_836fe81685_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "acceptance:A1"
+    },
+    {
+      "file_id": "Mformal_T1_s3103_836fe81685_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3103_836fe81685",
+      "seed": 3103,
+      "sha256": "560c7cb9f270e0e785c5f03e7368ca20778d27e149273767936c25e01477d141",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 21.746719427868147,
+        "lufs": -23.499999999999993,
+        "peak_dbfs": -4.948916809898314,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3103_836fe81685_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "acceptance:A2"
+    },
+    {
+      "file_id": "Mformal_T1_s3105_a43c4e4358_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3105_a43c4e4358",
+      "seed": 3105,
+      "sha256": "764f5e87f9fdb2c6af657552f26cc8fec6e612cd8fa98770906702512eaaff62",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 5.655705853100486,
+        "lufs": -23.500000000000004,
+        "peak_dbfs": -8.068332112348655,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3105_a43c4e4358_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3105_a43c4e4358_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3105_a43c4e4358",
+      "seed": 3105,
+      "sha256": "d9e62ef0945cc111f402bdf7d096e570c7aadf8d6bf54b891366c1d2f800b0ad",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 19.72935120514249,
+        "lufs": -23.489610958975884,
+        "peak_dbfs": -6.054386693736805,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3105_a43c4e4358_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3107_a88ca2a72a_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3107_a88ca2a72a",
+      "seed": 3107,
+      "sha256": "ad0b5a8cd73cf254e076f2e9951c582c65b39bbd5868ca67b3c13532c4e8f678",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 6.409359866765712,
+        "lufs": -23.499999999999996,
+        "peak_dbfs": -6.404480444101531,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3107_a88ca2a72a_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3107_a88ca2a72a_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3107_a88ca2a72a",
+      "seed": 3107,
+      "sha256": "f6aebdaa0aa9c07b4fbb448ab9cc6359cfb63962bb9bce5961ba3e042cc69992",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 19.9980504914728,
+        "lufs": -23.499999999999993,
+        "peak_dbfs": -5.087416078426638,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3107_a88ca2a72a_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3111_e70dad35fd_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3111_e70dad35fd",
+      "seed": 3111,
+      "sha256": "e97c8f5b01915a8137d1996548012a0c6b511c084b614d7820d65669f5b18c0e",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 14.144067221272614,
+        "lufs": -23.499999999999996,
+        "peak_dbfs": -3.350782893772241,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3111_e70dad35fd_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3111_e70dad35fd_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3111_e70dad35fd",
+      "seed": 3111,
+      "sha256": "b5b786144f48d219c4c077669941a091c6c647a82c7dcf50d542b3c5725e5c6d",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 24.39778800309723,
+        "lufs": -23.48931446190591,
+        "peak_dbfs": -2.081125219616983,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3111_e70dad35fd_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3113_b79e511685_D1",
+      "cell": "T1D1",
+      "master_id": "Mformal_T1_s3113_b79e511685",
+      "seed": 3113,
+      "sha256": "7e02e8e889a54c78e3ccb87564c4cac65a76475ccffbf9c56e5bc68d694b3e72",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 9.473083797589503,
+        "lufs": -23.499999999999996,
+        "peak_dbfs": -6.61324190976,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3113_b79e511685_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T1_s3113_b79e511685_D2",
+      "cell": "T1D2",
+      "master_id": "Mformal_T1_s3113_b79e511685",
+      "seed": 3113,
+      "sha256": "1241c589c0aaf77376f7ef3731aac9b44e544dec479361a12c61e4c30535a25a",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 59.840425531914896,
+        "p90_p10": 21.82976795649462,
+        "lufs": -23.499999999999993,
+        "peak_dbfs": -4.563166565149394,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 60.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T1_s3113_b79e511685_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3020_e5b251ead1_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3020_e5b251ead1",
+      "seed": 3020,
+      "sha256": "ded3f66a49b337795879a47a2d45a9fb32f55951cf7bebdf81021d3fde913cee",
+      "role": "calibration:R5",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 10.248716090064882,
+        "lufs": -23.49999999999999,
+        "peak_dbfs": -5.37206009703319,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3020_e5b251ead1_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "calibration:R5"
+    },
+    {
+      "file_id": "Mformal_T2_s3020_e5b251ead1_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3020_e5b251ead1",
+      "seed": 3020,
+      "sha256": "68280441d0ac9f215b520f383d8181bf47c6d83cef5025c6657b8bb686ab66dc",
+      "role": "calibration:R6",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 21.562716386344704,
+        "lufs": -23.499999999999993,
+        "peak_dbfs": -3.5536039623569637,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3020_e5b251ead1_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "calibration:R6"
+    },
+    {
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3104_6e4d29637d",
+      "seed": 3104,
+      "sha256": "60fd572748c8c3a721fc1a6f0ec8b5eef07708aa192cf93b2e71d21dbff8fb52",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 11.625832093627917,
+        "lufs": -23.500000000000007,
+        "peak_dbfs": -6.212641342000901,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3104_6e4d29637d_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "acceptance:A3"
+    },
+    {
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3104_6e4d29637d",
+      "seed": 3104,
+      "sha256": "a2980ea937a0cd98da82e114701921172d1e36f35bac3bd15faa0b7b28719f73",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 21.622831972707864,
+        "lufs": -23.499999999999982,
+        "peak_dbfs": -3.289293020335204,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3104_6e4d29637d_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": "acceptance:A4"
+    },
+    {
+      "file_id": "Mformal_T2_s3106_053723a2e2_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3106_053723a2e2",
+      "seed": 3106,
+      "sha256": "f0ffa134bb900aedd927cf484ead2ebee7c7c446eaaed9802ef14650ea287f8c",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 7.4975344244805875,
+        "lufs": -23.499999999999996,
+        "peak_dbfs": -7.468614852466184,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3106_053723a2e2_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3106_053723a2e2_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3106_053723a2e2",
+      "seed": 3106,
+      "sha256": "bfd08e2767c4510a28e2ab3c6e82a3219c9b7af68c90f867d6a610779260198e",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 19.66978815446501,
+        "lufs": -23.478968410230163,
+        "peak_dbfs": -5.003927838268413,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3106_053723a2e2_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3108_1ca2d04c31_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3108_1ca2d04c31",
+      "seed": 3108,
+      "sha256": "bf832ec2e432dbbf2d809e5ae50bc33c183956bbdfe9214587bf001743327a75",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 8.669100151251627,
+        "lufs": -23.500000000000004,
+        "peak_dbfs": -5.45528720366781,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3108_1ca2d04c31_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3108_1ca2d04c31_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3108_1ca2d04c31",
+      "seed": 3108,
+      "sha256": "55a192db4cab5e8d98094fb5fea656b23d37c01ca873618a98ea18964bbe3d24",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 20.17369148804285,
+        "lufs": -23.49999999999999,
+        "peak_dbfs": -2.557941662263513,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3108_1ca2d04c31_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3110_9bbe712c5c_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3110_9bbe712c5c",
+      "seed": 3110,
+      "sha256": "0a52c39da230a5970bd79b30dca47868c717ff0ce196d7b1e20e89d13fa359dc",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 5.222812388403781,
+        "lufs": -23.49999999999999,
+        "peak_dbfs": -9.86050401754601,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3110_9bbe712c5c_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3110_9bbe712c5c_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3110_9bbe712c5c",
+      "seed": 3110,
+      "sha256": "87322a36c31db761a66f044fd1c1e4d972e228ff19c264346e02636170189ea5",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 19.119296888930524,
+        "lufs": -23.500000000000025,
+        "peak_dbfs": -7.382944488747789,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3110_9bbe712c5c_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3112_ac87f89544_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3112_ac87f89544",
+      "seed": 3112,
+      "sha256": "927e86ff94a1e311b4bb12dfda8a97ae865a6e18ca8038cbe5b4e3a39b623e06",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 6.262358356653333,
+        "lufs": -23.500000000000004,
+        "peak_dbfs": -6.110822500645167,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3112_ac87f89544_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3117_ba61b3c363_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3117_ba61b3c363",
+      "seed": 3117,
+      "sha256": "8b9c239a099bfeee98d099450581361c07de03a010ef46f13e7e59b01a1efc0d",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 14.682925600427136,
+        "lufs": -23.500000000000007,
+        "peak_dbfs": -5.117467092834124,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3117_ba61b3c363_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3118_28e3bbc6d1_D1",
+      "cell": "T2D1",
+      "master_id": "Mformal_T2_s3118_28e3bbc6d1",
+      "seed": 3118,
+      "sha256": "487ecec9ab6f1a63cda2a77f43aef163c9df275782261b78bfe691eff3fd2249",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 6.570903088117525,
+        "lufs": -23.49999999999999,
+        "peak_dbfs": -8.696492255984614,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 11.964723097885468
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3118_28e3bbc6d1_D1.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3118_28e3bbc6d1_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3118_28e3bbc6d1",
+      "seed": 3118,
+      "sha256": "783a7134839d55780be3159bd18e375b4a00e844f757294a35e03f98811895f6",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 19.63400272337168,
+        "lufs": -23.489609624944823,
+        "peak_dbfs": -6.339351712269069,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3118_28e3bbc6d1_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    },
+    {
+      "file_id": "Mformal_T2_s3119_a072226617_D2",
+      "cell": "T2D2",
+      "master_id": "Mformal_T2_s3119_a072226617",
+      "seed": 3119,
+      "sha256": "8cedde23ecd62daabecf45a07c6db7b5f2e54dcaf80a3d7c6f9007878ea7cbc5",
+      "role": "pool_candidate",
+      "measured": {
+        "bpm": 80.35714285714286,
+        "p90_p10": 22.269285954026955,
+        "lufs": -23.47755155389177,
+        "peak_dbfs": -3.9144998945216205,
+        "duration_sec": 60.0
+      },
+      "prompt": {
+        "target_bpm": 80.0,
+        "target_d_nominal": 23.10236601471265
+      },
+      "tempo_half_double_flag": false,
+      "human_check": {
+        "vocal": "pass",
+        "instrumentation": "pass",
+        "source": "用户 2026-12-01 口头确认全部通过；勾选表 CSV 尚未回填"
+      },
+      "audio_file": "expc_audio/Mformal_T2_s3119_a072226617_D2.wav",
+      "backend": "acestep-v15-xl-turbo",
+      "d_path": "envelope",
+      "expb_role": null
+    }
+  ],
+  "note": "复用实验A合格曲库（27首，全部经人工听感口头确认通过；勾选表CSV尚待回填）。音频不入 Git（.gitignore: *.wav），开跑前逐首核对 sha256。"
+}

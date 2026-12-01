@@ -1,0 +1,13 @@
+{
+  "release": "RC12_GAIT_PREP_1.1.0_20261110",
+  "created_at": "2026-11-10T08:37:06.847159+00:00",
+  "filename": "EEG_RC12_起步准备_1.1.0_离线完整版_20261110.zip",
+  "size_bytes": 186211562,
+  "sha256": "27566e50fb9109a085704d9daccd39499d604543c75be743a0fa14398bee5549",
+  "files": 132,
+  "wheels": 23,
+  "zip_crc_verified": true,
+  "includes_python_interpreter": false,
+  "required_python": "Windows x64 3.11/3.12 with Tk",
+  "hardware_validation": false
+}

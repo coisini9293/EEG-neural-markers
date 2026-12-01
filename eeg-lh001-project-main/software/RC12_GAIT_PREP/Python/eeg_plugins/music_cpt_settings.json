@@ -1,0 +1,16 @@
+{
+  "protocol": "short",
+  "session_number": 1,
+  "participant_id": "",
+  "audio_mode": "file",
+  "target_audio": "../music/Music_A_Vivaldi_Autumn_II_120s.wav",
+  "control_audio": "../music/Music_B_Vivaldi_Summer_III_120s.wav",
+  "audio_volume": 0.65,
+  "audio_loop_to_fill": false,
+  "choose_audio_when_missing": true,
+  "ask_session_on_real_run": false,
+  "target_ratio": 0.2,
+  "rng_seed": 0,
+  "condition_order_override": "AB",
+  "show_assignment_dialog": false
+}

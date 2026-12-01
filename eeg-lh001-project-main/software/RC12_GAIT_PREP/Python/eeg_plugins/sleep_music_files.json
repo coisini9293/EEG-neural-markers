@@ -1,0 +1,9 @@
+{
+  "fixed": "../music/Music_A_Vivaldi_Autumn_II_120s.wav",
+  "project": "../music/Music_B_Vivaldi_Summer_III_120s.wav",
+  "condition_names": {
+    "fixed": "音乐A",
+    "project": "音乐B"
+  },
+  "note": "默认路径复用旧环境A/B曲目；本包不含音频实体，需要复制或重新选择。仅比较音乐与闭眼静息响应；不声称固定60BPM或催眠效果。"
+}

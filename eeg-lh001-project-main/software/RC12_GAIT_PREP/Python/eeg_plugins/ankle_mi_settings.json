@@ -1,0 +1,11 @@
+{
+  "side": "right",
+  "blocks": 3,
+  "trials_per_class_per_block": 4,
+  "task_s": 9.0,
+  "baseline_s": 3.0,
+  "cue_s": 5.0,
+  "recovery_s": 3.0,
+  "block_break_s": 20.0,
+  "seed": null
+}

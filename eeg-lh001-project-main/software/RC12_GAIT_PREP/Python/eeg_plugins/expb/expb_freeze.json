@@ -1,0 +1,353 @@
+{
+  "schema": "expb_freeze_v1",
+  "version": "V1.1-draft-20261201-rc12",
+  "status": "DRAFT",
+  "status_note": "草案：所有 checklist 项均为 frozen=false。界面只允许「试运行」，不得产出主结论。团队逐项确认并把 frozen 改为 true、填写 frozen_by / frozen_at 之后，界面才允许「正式」模式。",
+  "spec": "docs/实验B_相同试听历史上的前瞻预测技术规定.docx V1.1",
+  "durations_sec": {
+    "induce": 180,
+    "pre_baseline": 30,
+    "stimulus": 60,
+    "rest": 90,
+    "primary_window": [
+      10,
+      40
+    ],
+    "sensitivity_windows": [
+      [
+        0,
+        30
+      ],
+      [
+        30,
+        60
+      ],
+      [
+        0,
+        60
+      ]
+    ]
+  },
+  "scale": {
+    "name": "STAI-S",
+    "n_items": 20,
+    "levels": 4,
+    "score_range": [20, 80],
+    "reverse_items": [1, 2, 5, 8, 10, 11, 15, 16, 19, 20],
+    "shuffle_items": true,
+    "shuffle_note": "每个“轮次×听前/听后”独立随机打乱题序；种子与实际呈现顺序都写入结果（stai_seed、item_order），可复现。",
+    "note": "规定默认量表 STAI-S（状态焦虑，20 题，1–4 级，总分 20–80，越高越焦虑）。量表受版权保护：题目文字须与团队持有授权的中文版逐题核对后再冻结。",
+    "y_definition": "y = 听前总分 − 听后总分（正值 = 焦虑下降）"
+  },
+  "makeup": {
+    "enabled": true,
+    "max_attempts_per_round": 1,
+    "redo_when_eeg_unusable": true,
+    "note": "补做规则（规定 §四、§十一，草案，待团队冻结）：每个阶段（校准/验收）的最后一轮结束后，操作者可对失效轮（诱发未完成、基线/刺激被跳过、音频失败）以及 EEG 整轮不可用的轮次补做；补做用同一条件、同一首曲目，排在本阶段末尾，不改变其余轮既定曲目；每轮最多补做 max_attempts_per_round 次；补做成功后原轮保留在数据中并标注 superseded_by，不进历史与误差汇总。补做轮的预测只使用时间上更早的已揭示记录。"
+  },
+  "calibration_sequence": [
+    {
+      "round_id": "R1",
+      "kind": "silence"
+    },
+    {
+      "round_id": "R2",
+      "kind": "music",
+      "cell": "T1D1",
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D1"
+    },
+    {
+      "round_id": "R3",
+      "kind": "music",
+      "cell": "T1D2",
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D2"
+    },
+    {
+      "round_id": "R4",
+      "kind": "silence"
+    },
+    {
+      "round_id": "R5",
+      "kind": "music",
+      "cell": "T2D1",
+      "file_id": "Mformal_T2_s3020_e5b251ead1_D1"
+    },
+    {
+      "round_id": "R6",
+      "kind": "music",
+      "cell": "T2D2",
+      "file_id": "Mformal_T2_s3020_e5b251ead1_D2"
+    }
+  ],
+  "acceptance_sequence": [
+    {
+      "round_id": "A1",
+      "kind": "music",
+      "cell": "T1D1",
+      "file_id": "Mformal_T1_s3103_836fe81685_D1"
+    },
+    {
+      "round_id": "A2",
+      "kind": "music",
+      "cell": "T1D2",
+      "file_id": "Mformal_T1_s3103_836fe81685_D2"
+    },
+    {
+      "round_id": "A3",
+      "kind": "music",
+      "cell": "T2D1",
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D1"
+    },
+    {
+      "round_id": "A4",
+      "kind": "music",
+      "cell": "T2D2",
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D2"
+    }
+  ],
+  "allow_shared_master_between_libraries": false,
+  "eeg": {
+    "gain": 12,
+    "epoch_seconds": 2.0,
+    "epoch_interval_sec": 2.0,
+    "min_active_channels": 4,
+    "min_valid_ratio": 0.5,
+    "theta_band_hz": [
+      4.0,
+      8.0
+    ],
+    "alpha_band_hz": [
+      8.0,
+      13.0
+    ],
+    "total_band_hz": [
+      1.0,
+      40.0
+    ],
+    "active_rms_uv_range": [
+      0.5,
+      150.0
+    ],
+    "near_rail_fraction": 0.95,
+    "max_gap_factor": 2.5,
+    "feature": "log(theta/alpha)",
+    "channel_set": "all_mapped_channels_that_pass_epoch_qc",
+    "online_note": "在线值由设备时标帧的 2 s 不重叠历元（线性去趋势+Welch）算得，通道平均；仅用于质量门与 V2 在线更新。正式 θ/α 以 eeg_expb_analysis.py 对 raw_eg23.bin 重算为准。",
+    "offline_script": "Python/eeg_expb_analysis.py",
+    "offline_script_sha256": null
+  },
+  "silence": {
+    "estimator": "shrunk_mean_of_prior_silence",
+    "shrink_lambda": 1.0,
+    "group_mean": {
+      "y": 0.0,
+      "z": 0.0
+    },
+    "min_repeats_for_trend": 3,
+    "note": "默认设计只有 2 轮静默，不足以拟合场次趋势；仅 1 轮静默时按常数处理并在日志标记 single_silence_constant。V1 与 V2 共用同一静默参照。"
+  },
+  "model": {
+    "version": "expb-gauss-linear-0.1-DRAFT",
+    "dev_set_status": "NOT_ESTIMATED",
+    "note": "以下超参均为占位草案，尚无开发集逐人留出结果。正式模式要求这些值经开发集冻结后 frozen=true。",
+    "features": [
+      "intercept",
+      "x_T_std",
+      "x_D_std",
+      "pre_score_std"
+    ],
+    "include_TxD_interaction": false,
+    "standardization": {
+      "measured": {
+        "x_T": {
+          "mean": 71.238602,
+          "sd": 10.194839
+        },
+        "x_D": {
+          "mean": 14.644324,
+          "sd": 6.491262
+        }
+      },
+      "prompt": {
+        "x_T": {
+          "mean": 70.0,
+          "sd": 10.0
+        },
+        "x_D": {
+          "mean": 17.533545,
+          "sd": 5.568821
+        }
+      },
+      "pre_score": {
+        "mean": 50.0,
+        "sd": 17.320508
+      },
+      "source_note": "measured 取自 27 首合格曲库实测的总体均值/标准差（未使用任何听者标签）；prompt 取 2×2 设计点（T=60/80，D=D1/D2 区间中心）；pre_score 取 STAI-S 总分 20–80 的均匀分布均值与标准差。均为占位，待开发集替换。"
+    },
+    "prior_mean": {
+      "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prior_sd": {
+      "y": [
+        7.5,
+        2.5,
+        2.5,
+        2.5
+      ],
+      "z": [
+        0.2,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "cross_corr": {
+      "V1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "V2": [
+        0.3,
+        0.3,
+        0.3,
+        0.0
+      ]
+    },
+    "noise_sd": {
+      "y": 7.5,
+      "z": 0.25
+    },
+    "interval_mass": 0.5
+  },
+  "prompt_x_rule": {
+    "x_T": "生成时写入的目标 BPM（T1=60，T2=80）",
+    "x_D": "目标力度档在实验A冻结配置中的 P90−P10 区间中心（D1=11.964723，D2=23.102366；来源 docs/实验报告/附件/freeze.md）"
+  },
+  "checklist": [
+    {
+      "id": "game",
+      "label": "跑酷游戏版本与 3 分钟计时方式",
+      "frozen": false
+    },
+    {
+      "id": "baseline_window",
+      "label": "听前 EEG 基线窗时长（与 z 的听前窗一致）",
+      "frozen": false,
+      "draft": "30 s"
+    },
+    {
+      "id": "calibration_sequence",
+      "label": "校准序列 R1–R6 及校准库文件 ID 映射",
+      "frozen": false,
+      "draft": "见 calibration_sequence"
+    },
+    {
+      "id": "acceptance_library",
+      "label": "验收库清单（与校准无交集）",
+      "frozen": false,
+      "draft": "见 acceptance_sequence"
+    },
+    {
+      "id": "dev_split",
+      "label": "开发听者/开发曲划分与逐人留出方案及人数",
+      "frozen": false
+    },
+    {
+      "id": "scale",
+      "label": "量表名称、听前听后题项、y 计分方向",
+      "frozen": false,
+      "draft": "STAI-S 20 题（1–4 级，总分 20–80），题序每次随机打乱，y=听前−听后；题目文字待与授权中文版核对"
+    },
+    {
+      "id": "theta_alpha_script",
+      "label": "θ/α 计算脚本路径与哈希、主窗 10–40 s、质量阈值",
+      "frozen": false
+    },
+    {
+      "id": "hyperparameters",
+      "label": "收缩强度及其他超参（开发集逐人留出后）",
+      "frozen": false
+    },
+    {
+      "id": "v1v2_interaction",
+      "label": "V1/V2 实现与是否含声学交互",
+      "frozen": false
+    },
+    {
+      "id": "measured_x",
+      "label": "实测版 x 字段（实测 BPM、实测 P90−P10）与标准化参数",
+      "frozen": false
+    },
+    {
+      "id": "prompt_x",
+      "label": "提示词版 x 字段（目标 BPM、目标 D 标称值口径）",
+      "frozen": false
+    },
+    {
+      "id": "interval_mass",
+      "label": "预测区间分位口径",
+      "frozen": false,
+      "draft": "50%"
+    },
+    {
+      "id": "stats_bootstrap",
+      "label": "主对比 Δ 的自助法区间口径与敏感性分析清单",
+      "frozen": false
+    },
+    {
+      "id": "missing_rules",
+      "label": "缺失处理与最小可分析轮数",
+      "frozen": false
+    },
+    {
+      "id": "rest_duration",
+      "label": "轮间休息时长",
+      "frozen": false,
+      "draft": "90 s"
+    },
+    {
+      "id": "handoff_export",
+      "label": "实验C交接导出字段与哈希清单",
+      "frozen": false
+    }
+  ],
+  "frozen_by": null,
+  "frozen_at": null,
+  "rehearsal_durations_sec": {
+    "induce": 4,
+    "pre_baseline": 6,
+    "stimulus": 8,
+    "rest": 2,
+    "primary_window": [
+      2,
+      6
+    ],
+    "sensitivity_windows": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        0,
+        8
+      ]
+    ]
+  }
+}

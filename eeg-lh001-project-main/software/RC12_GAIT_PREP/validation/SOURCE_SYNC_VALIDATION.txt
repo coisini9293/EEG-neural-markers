@@ -1,0 +1,27 @@
+RC12 MI source synchronization validation — 2026-11-10
+
+Source: RC12_MI_BRIDGE_V1_20261110 delivery, unchanged acquisition logic.
+Environment: Windows, Python 3.11.9 (64-bit), existing verification environment.
+
+1. python -m pytest tests -q
+   27 passed, 1 skipped. The skipped test requires the local prior Alpha raw
+   recording; raw participant recordings are not included in this Git source tree.
+2. python Python/SELF_TEST_MI_ANALYSIS.py
+   8 tests passed.
+3. python Python/launch.py --check
+   PASS: Python/BUNDLE_MANIFEST.json hashes and runtime dependencies.
+
+Thus this source copy has 35 passing tests + 1 explicit data-dependent skip.
+The original full local delivery had 36 passing tests (including that local
+Alpha replay), hidden GUI creation and a clean Windows Python 3.11 offline
+installation from the release ZIP. That installation log predates a success
+message-only update from Alpha to MI; no installation behavior was changed.
+Machine-specific paths, account and host identifiers are omitted here.
+
+No real board was connected for this synchronization. No new human MI recording,
+no screen photodiode measurement, no independent EMG, no classification accuracy,
+and no new firmware compilation or electrical safety validation are claimed.
+
+This Git directory excludes offline wheels and prebuilt firmware. The online
+source-install instructions are provided for developers; the existing complete
+offline ZIP remains the tested offline delivery. They are not the same artifact.

@@ -1,0 +1,39 @@
+{
+  "requirements_sha256": "97ce94929447a09c30f0da379cc978089db3cd519ceb3332db55141be47eec73",
+  "variants": {
+    "cp311": {
+      "common/cycler-0.12.1-py3-none-any.whl": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "common/imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl": "02fa47c83703c37df6bfe4896aab339013f62bf02c5ebf2dce6da56af04ffc0a",
+      "common/mutagen-1.47.0-py3-none-any.whl": "edd96f50c5907a9539d8e5bba7245f62c9f520aef333d13392a79a4f70aca719",
+      "common/packaging-26.3-py3-none-any.whl": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "common/pyparsing-3.3.3-py3-none-any.whl": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+      "common/python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "common/tzdata-2026.6-py2.py3-none-any.whl": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "win_amd64_cp311/contourpy-1.3.3-cp311-cp311-win_amd64.whl": "3519428f6be58431c56581f1694ba8e50626f2dd550af225f82fb5f5814d2a42",
+      "win_amd64_cp311/fonttools-4.68.0-cp311-cp311-win_amd64.whl": "35425bba603cf9d72c9f3c173ea6c98632164f3bdfb1ce1a3dcc928979c6ec6d",
+      "win_amd64_cp311/kiwisolver-1.5.1-cp311-cp311-win_amd64.whl": "1a7587dc335f2c0f5bd577fd0540bd16c66006bdb60f759a1059f025e6c4f071",
+      "win_amd64_cp311/matplotlib-3.10.8-cp311-cp311-win_amd64.whl": "18821ace09c763ec93aef5eeff087ee493a24051936d7b9ebcad9662f66501f9",
+      "win_amd64_cp311/numpy-2.3.5-cp311-cp311-win_amd64.whl": "a414504bef8945eae5f2d7cb7be2d4af77c5d1cb5e20b296c2c25b61dff2900c",
+      "win_amd64_cp311/pillow-12.3.0-cp311-cp311-win_amd64.whl": "8e95e1385e4998ae9694eeaa4730ba5457ff61185b3a55e2e7bea0880aef452a",
+      "win_amd64_cp311/pygame-2.6.1-cp311-cp311-win_amd64.whl": "91476902426facd4bb0dad4dc3b2573bc82c95c71b135e0daaea072ed528d299",
+      "win_amd64_cp311/scipy-1.17.0-cp311-cp311-win_amd64.whl": "255c0da161bd7b32a6c898e7891509e8a9289f0b1c6c7d96142ee0d2b114c2ea"
+    },
+    "cp312": {
+      "common/cycler-0.12.1-py3-none-any.whl": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+      "common/imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl": "02fa47c83703c37df6bfe4896aab339013f62bf02c5ebf2dce6da56af04ffc0a",
+      "common/mutagen-1.47.0-py3-none-any.whl": "edd96f50c5907a9539d8e5bba7245f62c9f520aef333d13392a79a4f70aca719",
+      "common/packaging-26.3-py3-none-any.whl": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "common/pyparsing-3.3.3-py3-none-any.whl": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+      "common/python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "common/tzdata-2026.6-py2.py3-none-any.whl": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "win_amd64_cp312/contourpy-1.3.3-cp312-cp312-win_amd64.whl": "8153b8bfc11e1e4d75bcb0bff1db232f9e10b274e0929de9d608027e0d34ff8b",
+      "win_amd64_cp312/fonttools-4.68.0-cp312-cp312-win_amd64.whl": "fedc183bdbc3fdbfbdca26e0e04566d089cbb404712509a4e824608e9304cc77",
+      "win_amd64_cp312/kiwisolver-1.5.1-cp312-cp312-win_amd64.whl": "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+      "win_amd64_cp312/matplotlib-3.10.8-cp312-cp312-win_amd64.whl": "dd80ecb295460a5d9d260df63c43f4afbdd832d725a531f008dad1664f458adf",
+      "win_amd64_cp312/numpy-2.3.5-cp312-cp312-win_amd64.whl": "86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa",
+      "win_amd64_cp312/pillow-12.3.0-cp312-cp312-win_amd64.whl": "a2b55dd6b2a4c4b7d87ffa56bdb33fdc5fdb9a462173861a7bc097f17d91cb09",
+      "win_amd64_cp312/pygame-2.6.1-cp312-cp312-win_amd64.whl": "3a9e7396be0d9633831c3f8d5d82dd63ba373ad65599628294b7a4f8a5a01a65",
+      "win_amd64_cp312/scipy-1.17.0-cp312-cp312-win_amd64.whl": "0937a0b0d8d593a198cededd4c439a0ea216a3f36653901ea1f3e4be949056f8"
+    }
+  }
+}

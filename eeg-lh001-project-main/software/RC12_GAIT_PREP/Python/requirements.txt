@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+pygame==2.6.1
+mutagen==1.47.0
+imageio-ffmpeg==0.6.0

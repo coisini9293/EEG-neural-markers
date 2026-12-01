@@ -1,0 +1,47 @@
+{
+  "release": "RC12_UNIFIED_1.4.0_20261112",
+  "legacy_base_release": "R20261022-V20-RC8",
+  "extension_release": "RC12_UNIFIED_1.4.0_20261112",
+  "plugins": {
+    "PLUGIN_AlphaValidation_V2_FIELD.py": {
+      "id": "alpha_validation",
+      "sha256": "033896bb8161f2c57d08ade81c74ee75405d62d762c55559690ada4d88684df7"
+    },
+    "PLUGIN_Ankle_MI_V1.py": {
+      "id": "ankle_mi_v1",
+      "sha256": "2532086a60c9fbb23938cbc6226e0109ab0987222c8aeae9ed4e3b9b2a204abf"
+    },
+    "PLUGIN_ExpB_ForwardPrediction_RC12.py": {
+      "id": "expb_forward_prediction_rc12",
+      "sha256": "1443e635f733f975786b49ef3e1f826449706a468f06efdd24cd3ef9279339eb"
+    },
+    "PLUGIN_ExpC_ClosedLoop_RC12.py": {
+      "id": "expc_closed_loop_rc12",
+      "sha256": "e0d6c96c715e0ae873d2f2f998275ee1e898da63517f8d5dfbbf2ef3d3b8ea6b"
+    },
+    "PLUGIN_FocusDigitCount_V5_FIELD.py": {
+      "id": "focus_digit_count_v5",
+      "sha256": "c7ea82f04453d0bfa4529f720a4525dc197db53dff70555593669ff707ddbdf4"
+    },
+    "PLUGIN_FocusRedBall_V4_FIELD.py": {
+      "id": "focus_redball_v4",
+      "sha256": "27d2fce6dcb9ece1f0622d8f6aafe78c44c512e4c6c6305522fd799edd318ec7"
+    },
+    "PLUGIN_GaitPreparation_RC12.py": {
+      "id": "gait_preparation_rc12",
+      "sha256": "e870452ad10ce0076517d9ee9ed102c1a6b50aa479be465b769caf60e24dfac7"
+    },
+    "PLUGIN_MusicAttention_CPT_V3_FIELD.py": {
+      "id": "music_attention_cpt_v3",
+      "sha256": "fd49a86f7df49f71818731960e372c13effe7f370ec42aee860df9a7a70c09d1"
+    },
+    "PLUGIN_SleepMusic_V1_FIELD.py": {
+      "id": "sleep_music",
+      "sha256": "c998486939b6dcd783a7e8e255dc179a3c8629ccaa94037d0e72230a44f618b1"
+    },
+    "PLUGIN_SleepRest_V2_FIELD.py": {
+      "id": "sleep_rest_short_v2",
+      "sha256": "db313941cbe521e94d24072dc1ec740eb3f1ab77502a535af7c5214ec2039752"
+    }
+  }
+}
