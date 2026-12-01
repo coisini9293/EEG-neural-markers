@@ -1,0 +1,4 @@
+configs/ace_step_local.env
+outputs/smoke/*.wav
+outputs/smoke/smoke_log_*.json
+__pycache__/

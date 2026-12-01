@@ -1,0 +1,250 @@
+{
+  "summary": {
+    "autodl_hourly_cny": 2.88,
+    "n_pass_songs": 25,
+    "cost_per_pass_song_mean_cny": 0.07397778752639991,
+    "cost_per_pass_song_median_cny": 0.0854870863199998,
+    "cost_per_pass_song_min_cny": 0.0499049429599996,
+    "cost_per_pass_song_max_cny": 0.09951705264000048,
+    "cost_per_pass_song_gen_only_mean_cny": 0.0023749608447999637,
+    "cost_per_pass_song_gen_only_median_cny": 0.0021708596399999808,
+    "cost_per_pass_song_gen_only_min_cny": 0.001692653280000013,
+    "cost_per_pass_song_gen_only_max_cny": 0.004770776240000123,
+    "per_attempt_gen_mean_cny": 0.004286374021052631,
+    "per_attempt_gen_median_cny": 0.00462876671999984,
+    "all_pass_songs_total_cny": 1.8494446881599977,
+    "formal_gen_sum_sec": 101.80138299999999,
+    "formal_post_sum_sec": 2529.2833691999995,
+    "budget_cny": null,
+    "budget_note": "本阶段未设定预算上限；成本按实际耗时×2.88元/小时事后核算。",
+    "formal_total_sec": 2631.0847521999995,
+    "formal_total_cny": 2.1048678017599998
+  },
+  "per_pass_song": [
+    {
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D1",
+      "condition": "T1D1",
+      "sec": 65.14976239999987,
+      "cny": 0.0521198099199999,
+      "gen_share_sec": 2.1158166000000165,
+      "post_sec": 63.033945799999856,
+      "gen_only_cny": 0.001692653280000013
+    },
+    {
+      "file_id": "Mformal_T1_s3101_43f53cc01a_D2",
+      "condition": "T1D2",
+      "sec": 64.01270189999968,
+      "cny": 0.05121016151999975,
+      "gen_share_sec": 2.1158166000000165,
+      "post_sec": 61.89688529999967,
+      "gen_only_cny": 0.001692653280000013
+    },
+    {
+      "file_id": "Mformal_T1_s3103_836fe81685_D1",
+      "condition": "T1D1",
+      "sec": 64.55234740000014,
+      "cny": 0.051641877920000114,
+      "gen_share_sec": 2.1402772999999797,
+      "post_sec": 62.412070100000165,
+      "gen_only_cny": 0.0017122218399999837
+    },
+    {
+      "file_id": "Mformal_T1_s3103_836fe81685_D2",
+      "condition": "T1D2",
+      "sec": 63.438517200000206,
+      "cny": 0.05075081376000016,
+      "gen_share_sec": 2.1402772999999797,
+      "post_sec": 61.298239900000226,
+      "gen_only_cny": 0.0017122218399999837
+    },
+    {
+      "file_id": "Mformal_T1_s3105_a43c4e4358_D1",
+      "condition": "T1D1",
+      "sec": 65.29382159999977,
+      "cny": 0.052235057279999816,
+      "gen_share_sec": 2.1585971999998037,
+      "post_sec": 63.13522439999997,
+      "gen_only_cny": 0.001726877759999843
+    },
+    {
+      "file_id": "Mformal_T1_s3105_a43c4e4358_D2",
+      "condition": "T1D2",
+      "sec": 67.77744769999981,
+      "cny": 0.05422195815999985,
+      "gen_share_sec": 2.1585971999998037,
+      "post_sec": 65.61885050000001,
+      "gen_only_cny": 0.001726877759999843
+    },
+    {
+      "file_id": "Mformal_T1_s3107_a88ca2a72a_D1",
+      "condition": "T1D1",
+      "sec": 116.4091432500004,
+      "cny": 0.09312731460000032,
+      "gen_share_sec": 2.711033950000001,
+      "post_sec": 113.6981093000004,
+      "gen_only_cny": 0.0021688271600000006
+    },
+    {
+      "file_id": "Mformal_T1_s3107_a88ca2a72a_D2",
+      "condition": "T1D2",
+      "sec": 117.40788165000004,
+      "cny": 0.09392630532000001,
+      "gen_share_sec": 2.711033950000001,
+      "post_sec": 114.69684770000003,
+      "gen_only_cny": 0.0021688271600000006
+    },
+    {
+      "file_id": "Mformal_T1_s3111_e70dad35fd_D1",
+      "condition": "T1D1",
+      "sec": 116.71532345000014,
+      "cny": 0.09337225876000012,
+      "gen_share_sec": 3.0418015499999456,
+      "post_sec": 113.6735219000002,
+      "gen_only_cny": 0.0024334412399999563
+    },
+    {
+      "file_id": "Mformal_T1_s3111_e70dad35fd_D2",
+      "condition": "T1D2",
+      "sec": 117.33821374999934,
+      "cny": 0.09387057099999947,
+      "gen_share_sec": 3.0418015499999456,
+      "post_sec": 114.2964121999994,
+      "gen_only_cny": 0.0024334412399999563
+    },
+    {
+      "file_id": "Mformal_T1_s3113_b79e511685_D1",
+      "condition": "T1D1",
+      "sec": 116.3893842499997,
+      "cny": 0.09311150739999975,
+      "gen_share_sec": 2.9648848499996348,
+      "post_sec": 113.42449940000006,
+      "gen_only_cny": 0.0023719078799997076
+    },
+    {
+      "file_id": "Mformal_T1_s3113_b79e511685_D2",
+      "condition": "T1D2",
+      "sec": 117.03086154999937,
+      "cny": 0.09362468923999949,
+      "gen_share_sec": 2.9648848499996348,
+      "post_sec": 114.06597669999974,
+      "gen_only_cny": 0.0023719078799997076
+    },
+    {
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D1",
+      "condition": "T2D1",
+      "sec": 62.38117869999951,
+      "cny": 0.0499049429599996,
+      "gen_share_sec": 2.14925089999997,
+      "post_sec": 60.23192779999954,
+      "gen_only_cny": 0.001719400719999976
+    },
+    {
+      "file_id": "Mformal_T2_s3104_6e4d29637d_D2",
+      "condition": "T2D2",
+      "sec": 62.432404099999985,
+      "cny": 0.049945923279999985,
+      "gen_share_sec": 2.14925089999997,
+      "post_sec": 60.283153200000015,
+      "gen_only_cny": 0.001719400719999976
+    },
+    {
+      "file_id": "Mformal_T2_s3106_053723a2e2_D1",
+      "condition": "T2D1",
+      "sec": 66.30425850000029,
+      "cny": 0.05304340680000023,
+      "gen_share_sec": 2.464144900000065,
+      "post_sec": 63.84011360000022,
+      "gen_only_cny": 0.001971315920000052
+    },
+    {
+      "file_id": "Mformal_T2_s3106_053723a2e2_D2",
+      "condition": "T2D2",
+      "sec": 106.85885789999975,
+      "cny": 0.0854870863199998,
+      "gen_share_sec": 2.464144900000065,
+      "post_sec": 104.39471299999968,
+      "gen_only_cny": 0.001971315920000052
+    },
+    {
+      "file_id": "Mformal_T2_s3108_1ca2d04c31_D1",
+      "condition": "T2D1",
+      "sec": 118.10541265000029,
+      "cny": 0.09448433012000024,
+      "gen_share_sec": 2.7135745499999757,
+      "post_sec": 115.39183810000031,
+      "gen_only_cny": 0.0021708596399999808
+    },
+    {
+      "file_id": "Mformal_T2_s3108_1ca2d04c31_D2",
+      "condition": "T2D2",
+      "sec": 116.31244714999957,
+      "cny": 0.09304995771999966,
+      "gen_share_sec": 2.7135745499999757,
+      "post_sec": 113.5988725999996,
+      "gen_only_cny": 0.0021708596399999808
+    },
+    {
+      "file_id": "Mformal_T2_s3110_9bbe712c5c_D1",
+      "condition": "T2D1",
+      "sec": 115.9583188000006,
+      "cny": 0.09276665504000048,
+      "gen_share_sec": 2.8929791999998997,
+      "post_sec": 113.0653396000007,
+      "gen_only_cny": 0.00231438335999992
+    },
+    {
+      "file_id": "Mformal_T2_s3110_9bbe712c5c_D2",
+      "condition": "T2D2",
+      "sec": 116.62332099999912,
+      "cny": 0.09329865679999928,
+      "gen_share_sec": 2.8929791999998997,
+      "post_sec": 113.73034179999922,
+      "gen_only_cny": 0.00231438335999992
+    },
+    {
+      "file_id": "Mformal_T2_s3112_ac87f89544_D1",
+      "condition": "T2D1",
+      "sec": 124.3963158000006,
+      "cny": 0.09951705264000048,
+      "gen_share_sec": 5.963470300000154,
+      "post_sec": 118.43284550000044,
+      "gen_only_cny": 0.004770776240000123
+    },
+    {
+      "file_id": "Mformal_T2_s3117_ba61b3c363_D1",
+      "condition": "T2D1",
+      "sec": 120.69906529999935,
+      "cny": 0.09655925223999946,
+      "gen_share_sec": 5.790487700000085,
+      "post_sec": 114.90857759999926,
+      "gen_only_cny": 0.004632390160000068
+    },
+    {
+      "file_id": "Mformal_T2_s3118_28e3bbc6d1_D1",
+      "condition": "T2D1",
+      "sec": 67.79062324999995,
+      "cny": 0.05423249859999996,
+      "gen_share_sec": 2.9254039500001454,
+      "post_sec": 64.86521929999981,
+      "gen_only_cny": 0.0023403231600001165
+    },
+    {
+      "file_id": "Mformal_T2_s3118_28e3bbc6d1_D2",
+      "condition": "T2D2",
+      "sec": 68.90738555000007,
+      "cny": 0.05512590844000006,
+      "gen_share_sec": 2.9254039500001454,
+      "post_sec": 65.98198159999993,
+      "gen_only_cny": 0.0023403231600001165
+    },
+    {
+      "file_id": "Mformal_T2_s3119_a072226617_D2",
+      "condition": "T2D2",
+      "sec": 73.52086539999982,
+      "cny": 0.05881669231999985,
+      "gen_share_sec": 5.908038499999748,
+      "post_sec": 67.61282690000007,
+      "gen_only_cny": 0.004726430799999798
+    }
+  ]
+}

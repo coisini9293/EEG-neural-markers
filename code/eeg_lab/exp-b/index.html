@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>实验 B · I/R/F 一步选曲 · EEG Lab</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <div id="testBanner" class="test-banner hidden">自检模式 ?test=1 — 缩短时程，结束后断言存档字段</div>
+  <div class="app">
+    <header class="status-strip" role="status">
+      <span class="brand">EEG Lab · 实验 B</span>
+      <div class="status-item">
+        <span class="label">被试</span>
+        <span class="value" id="statusSubject">—</span>
+      </div>
+      <div class="status-item">
+        <span class="label">连接</span>
+        <span class="pill" id="statusConn"><span class="dot off" id="connDot"></span><span id="connText">未连接</span></span>
+      </div>
+      <div class="status-item">
+        <span class="label">SNR</span>
+        <span class="value" id="statusSnr">— dB</span>
+        <span class="pill" id="snrGatePill">门控等待</span>
+      </div>
+      <div class="status-item">
+        <span class="label">阶段</span>
+        <span class="value" id="statusPhase">就绪</span>
+      </div>
+      <div class="status-item">
+        <span class="label">臂</span>
+        <span class="value" id="statusArm">—</span>
+      </div>
+      <div class="status-item" style="margin-left:auto">
+        <a href="../exp-a/index.html">实验 A</a>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="rail">
+        <div class="section">
+          <h2 class="section-title">被试与臂</h2>
+          <div class="field">
+            <label for="subjectId">被试编号</label>
+            <input id="subjectId" type="text" autocomplete="off" placeholder="如 S001" />
+          </div>
+          <div class="field">
+            <label for="armSelect">实验臂</label>
+            <select id="armSelect">
+              <option value="I">I · 个体化（依 Δ0）</option>
+              <option value="R">R · 随机（10 码池）</option>
+              <option value="F">F · 固定 T1R3B1D2</option>
+            </select>
+          </div>
+          <button type="button" class="btn block" id="btnRandomArm">随机分配臂</button>
+          <label class="checkbox-row">
+            <input type="checkbox" id="forceChange" />
+            <span>I 臂强制换曲（Δ0&lt;0 时用 D1）</span>
+          </label>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">串口 / 模拟</h2>
+          <div id="serialUnsupported" class="alert warn hidden">
+            当前环境不支持 Web Serial。请使用 Chrome/Edge，并以 localhost 或 HTTPS 打开；仍可使用「模拟数据」。
+          </div>
+          <div class="field">
+            <label for="baud">波特率</label>
+            <select id="baud">
+              <option value="9600">9600</option>
+              <option value="57600">57600</option>
+              <option value="115200" selected>115200</option>
+              <option value="230400">230400</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btnConnect">连接串口</button>
+            <button type="button" class="btn" id="btnDisconnect" disabled>断开</button>
+            <button type="button" class="btn" id="btnMock">模拟数据</button>
+            <button type="button" class="btn ghost" id="btnStopMock" disabled>停止模拟</button>
+          </div>
+          <p class="hint" id="portInfo" style="margin-top:8px">端口：—</p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">参数</h2>
+          <div class="field">
+            <label for="snrThreshold">SNR 阈值 (dB)</label>
+            <input id="snrThreshold" type="number" value="8" step="0.5" min="0" max="40" />
+          </div>
+          <div class="field">
+            <label for="snrHold">连续满足 (秒)</label>
+            <input id="snrHold" type="number" value="3" step="1" min="1" max="30" />
+          </div>
+          <div class="field">
+            <label for="baselineSec">基线 (秒)</label>
+            <input id="baselineSec" type="number" value="30" min="2" max="300" />
+          </div>
+          <div class="field">
+            <label for="segmentSec">曲目段 (秒)</label>
+            <input id="segmentSec" type="number" value="60" min="2" max="600" />
+          </div>
+          <div class="field">
+            <label for="restSec">中间休息 (秒)</label>
+            <input id="restSec" type="number" value="150" min="2" max="600" />
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">音频</h2>
+          <div class="field">
+            <label for="volume">音量 <span id="volLabel">35%</span></label>
+            <input id="volume" type="range" min="0" max="100" value="35" />
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">实验控制</h2>
+          <div class="btn-group">
+            <button type="button" class="btn primary block" id="btnStart" disabled>开始实验</button>
+            <button type="button" class="btn danger block" id="btnAbort" disabled>中止</button>
+          </div>
+          <p class="hint" id="startHint" style="margin-top:8px">需连接/模拟且 SNR 门控通过后方可开始。</p>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="phase-banner">
+          <div>
+            <h1 class="phase-name" id="phaseName">就绪</h1>
+            <p class="phase-instruction" id="phaseInstr">填写被试、分配臂，连接或模拟数据，SNR 达标后开始。</p>
+          </div>
+        </div>
+
+        <div id="timerPanel" class="timer-block">
+          <div class="timer-readout" id="timerReadout">00:00</div>
+          <div class="timer-sub" id="timerSub">等待开始</div>
+          <div id="conditionBadge" class="condition-badge hidden"></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <div id="decisionHost" class="hidden">
+          <div class="form-panel">
+            <h3>选曲决策</h3>
+            <p class="form-desc" id="decisionDesc">—</p>
+            <table class="decision-table" id="decisionTable">
+              <thead>
+                <tr><th>规则</th><th>条件</th><th>选择</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p style="margin:10px 0 0;font-family:var(--mono);font-size:13px" id="decisionResult">—</p>
+          </div>
+        </div>
+
+        <div id="formHost" class="hidden"></div>
+        <div id="summaryHost" class="hidden"></div>
+      </main>
+
+      <aside class="metrics">
+        <div class="section">
+          <h2 class="section-title">SNR</h2>
+          <div class="metric-block">
+            <div class="metric-label">当前</div>
+            <div><span class="metric-value" id="metricSnr">—</span><span class="metric-unit">dB</span></div>
+          </div>
+          <canvas class="sparkline" id="snrSpark" width="260" height="48" aria-label="SNR 趋势"></canvas>
+        </div>
+        <div class="section">
+          <h2 class="section-title">β / α · Δ</h2>
+          <div class="metric-block">
+            <div class="metric-label">实时 β/α</div>
+            <div><span class="metric-value" id="metricBA">—</span></div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-label">Δ0</div>
+            <div><span class="metric-value" id="metricD0" style="font-size:18px">—</span></div>
+          </div>
+          <div class="metric-block">
+            <div class="metric-label">Δ1</div>
+            <div><span class="metric-value" id="metricD1" style="font-size:18px">—</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <h2 class="section-title">事件日志</h2>
+          <div class="log-box" id="logBox"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

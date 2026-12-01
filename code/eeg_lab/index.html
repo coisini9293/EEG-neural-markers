@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EEG 音乐安抚验证实验台 · L9 正交 × 静默对照</title>
+  <link rel="stylesheet" href="shared/styles.css" />
+</head>
+<body>
+  <div id="test-banner" class="test-banner hidden">
+    自检模式（?test=1）：自动启用 16 通道模拟流 · 缩短各阶段计时 · 自动填报 STAI-6 并断言全流程导出。
+  </div>
+
+  <div class="app">
+    <!-- 顶部状态条 -->
+    <header class="status-strip">
+      <div class="brand">EEG 音乐安抚验证实验台</div>
+      <div class="pill accent">L9 正交代表曲 × 静默对照（4 轮/人）</div>
+
+      <div class="status-item">
+        <span id="serial-dot" class="dot off"></span>
+        <span class="label">采集源</span>
+        <span id="serial-status" class="value">未连接</span>
+      </div>
+
+      <div class="status-item">
+        <span class="label">采样率</span>
+        <span id="top-hz" class="value">— Hz</span>
+      </div>
+
+      <div class="status-item">
+        <span class="label">轮次</span>
+        <span id="top-round" class="value">— / 4</span>
+      </div>
+
+      <div class="status-item">
+        <span class="label">阶段</span>
+        <span id="top-phase" class="value">待机</span>
+      </div>
+
+      <div class="status-item">
+        <span class="label">SNR</span>
+        <span id="top-snr" class="pill">— dB</span>
+      </div>
+    </header>
+
+    <!-- 三栏主布局 -->
+    <div class="main">
+      <!-- 左侧栏：被试、排班、串口与控制 -->
+      <aside class="rail">
+        <div class="section">
+          <div class="section-title">1. 受试者与排班</div>
+
+          <div class="field">
+            <label for="slot-select">排班槽位（9 人平衡表）</label>
+            <select id="slot-select">
+              <option value="S01">S01 · M1 → SIL → M3 → M2</option>
+              <option value="S02">S02 · M4 → M6 → M5 → SIL</option>
+              <option value="S03">S03 · M7 → M9 → M8 → SIL</option>
+              <option value="S04">S04 · SIL → M1 → M4 → M7</option>
+              <option value="S05">S05 · SIL → M5 → M2 → M8</option>
+              <option value="S06">S06 · M9 → M3 → SIL → M6</option>
+              <option value="S07">S07 · M5 → M7 → SIL → M3</option>
+              <option value="S08">S08 · M6 → M8 → SIL → M1</option>
+              <option value="S09">S09 · M2 → SIL → M9 → M4</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="subject-id">受试者编号（匿名）</label>
+            <input id="subject-id" type="text" value="S01" placeholder="如 S01" />
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="subject-age">年龄</label>
+              <input id="subject-age" type="number" min="16" max="80" placeholder="可选" />
+            </div>
+            <div class="field" style="flex:1">
+              <label for="subject-sex">性别</label>
+              <select id="subject-sex">
+                <option value="">不记录</option>
+                <option value="M">男</option>
+                <option value="F">女</option>
+                <option value="O">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="eye-state">眼态</label>
+              <select id="eye-state">
+                <option value="open">睁眼注视 +</option>
+                <option value="closed">闭眼静听</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1">
+              <label for="volume-slider">播放音量 <span id="vol-label">85%</span></label>
+              <input id="volume-slider" type="range" min="10" max="100" step="5" value="85" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="induce-mode">诱发方式（60 s）</label>
+            <select id="induce-mode">
+              <option value="builtin_math">内置轻度连续减7心算（推荐）</option>
+              <option value="external_timer">外部轻度游戏/任务（仅倒计时）</option>
+              <option value="skip">跳过诱发（仅静息基线）</option>
+            </select>
+          </div>
+
+          <div id="preflight-box" class="alert info">正在校验当前排班的 3 首音频文件...</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">2. 脑电串口连接（ESP32-S3）</div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="baud-select">波特率</label>
+              <select id="baud-select">
+                <option value="921600" selected>921600 (固件默认)</option>
+                <option value="460800">460800</option>
+                <option value="230400">230400</option>
+                <option value="115200">115200</option>
+                <option value="57600">57600</option>
+                <option value="9600">9600</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1">
+              <label for="proto-select">帧协议</label>
+              <select id="proto-select">
+                <option value="binary_52_le" selected>52B 二进制 · 小端 LE (新版)</option>
+                <option value="binary_52_be">52B 二进制 · 大端 BE (0722旧版)</option>
+                <option value="csv">文本 CSV (兼容)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button id="btn-serial" class="btn primary block">连接硬件串口</button>
+            <div class="row">
+              <button id="btn-mock" class="btn" style="flex:1">模拟 16ch 流</button>
+              <button id="btn-disconnect" class="btn" style="flex:1" disabled>断开</button>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:6px;font-size:11px;color:var(--muted)">
+            已内置：64KB 缓冲 + 自动拉高 DTR + 52 字节帧同步（AB CD + 16×int24 LE + DC BA）。
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">3. 实验控制</div>
+          <div class="btn-group">
+            <button id="btn-start" class="btn primary block">开始 4 轮实验</button>
+            <div class="row">
+              <button id="btn-pause" class="btn" style="flex:1" disabled>暂停</button>
+              <button id="btn-skip" class="btn" style="flex:1" disabled>跳过本阶段</button>
+            </div>
+            <button id="btn-abort" class="btn danger block" disabled>中止并导出已采数据</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中央舞台 -->
+      <main class="stage">
+        <!-- 4 轮进度条 -->
+        <div id="round-stepper" class="round-stepper"></div>
+
+        <!-- 当前阶段标题与指引 -->
+        <div class="phase-banner">
+          <div>
+            <h1 id="phase-title" class="phase-name">实验待机</h1>
+            <p id="phase-desc" class="phase-instruction">
+              请先确认右侧串口已稳定输出约 250 Hz 有效帧（或开启模拟流试跑），再点击左侧“开始 4 轮实验”。
+            </p>
+          </div>
+          <span id="window-badge" class="pill hidden">主分析窗 10–40 s</span>
+        </div>
+
+        <!-- 低 SNR 警告条 -->
+        <div id="snr-alert" class="alert warn hidden">
+          持续检测到低信噪比或电极削顶，请提醒被试放松下颌/微调电极接触。
+        </div>
+
+        <!-- 计时器/刺激主块 -->
+        <section id="timer-panel" class="timer-block">
+          <div id="fixation-cross" class="fixation-cross hidden">+</div>
+          <div id="timer-readout" class="timer-readout">00:00</div>
+          <div id="timer-sub" class="timer-sub">等待开始</div>
+          <div id="condition-badge" class="condition-badge hidden"></div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <!-- 内置轻度诱发心算卡 -->
+          <div id="induce-card" class="induce-card hidden">
+            <div style="font-size:12px;color:var(--muted)">轻度认知诱发：请连续默算减 7，可点击或按空格切换下一题</div>
+            <div id="induce-prompt" class="induce-prompt">98 − 7 = ?</div>
+            <button id="btn-induce-next" class="btn">下一题（空格）</button>
+          </div>
+        </section>
+
+        <!-- STAI-6 问卷容器 -->
+        <section id="stai-panel" class="hidden">
+          <div id="stai-mount"></div>
+          <div class="row" style="margin-top:12px;justify-content:flex-end">
+            <button id="btn-stai-submit" class="btn primary" disabled>提交问卷并继续</button>
+          </div>
+        </section>
+
+        <!-- 结束汇总与双导出面板 -->
+        <section id="summary-panel" class="form-panel hidden">
+          <h3>实验完成 · 4 轮在线汇总</h3>
+          <p id="summary-meta" class="form-desc"></p>
+
+          <div id="summary-compare" class="alert info"></div>
+
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>轮次</th>
+                <th>条件</th>
+                <th>基线 β/α</th>
+                <th>刺激 β/α (10–40s)</th>
+                <th>Δ(β/α)</th>
+                <th>Δα相对</th>
+                <th>STAI 前→后</th>
+                <th>平均 SNR</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+
+          <div class="row">
+            <button id="btn-dl-json" class="btn primary">下载汇总 JSON</button>
+            <button id="btn-dl-csv" class="btn primary">下载 16 通道原始 EEG CSV</button>
+            <button id="btn-restart" class="btn">准备下一位被试</button>
+          </div>
+        </section>
+
+        <!-- 音频曲目信息速览（待机时展示） -->
+        <section id="schedule-detail-panel" class="form-panel">
+          <h3>当前受试者 4 轮排班明细</h3>
+          <p class="form-desc">所有音乐已纯线性归一化至 −22.5 dBFS RMS（极差 &lt; 0.5 dB，内部动态范围零压缩）；单轮流程：诱发 60s → 基线 30s → STAI-前 → 刺激 60s（主窗 10–40s）→ STAI-后 → 洗脱 90s（第 4 轮免洗脱）。</p>
+          <table class="decision-table">
+            <thead>
+              <tr>
+                <th>轮次</th>
+                <th>槽位 / 条件码</th>
+                <th>曲目</th>
+                <th>实测 BPM</th>
+                <th>质心 (Hz)</th>
+                <th>动态 (dB)</th>
+                <th>文件校验</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <!-- 右侧栏：实时串口诊断 + 16 通道质控 + 在线脑电指标 + 日志 -->
+      <aside class="metrics">
+        <div class="section">
+          <div class="section-title">串口实时诊断</div>
+          <div class="diag-grid">
+            <div class="diag-cell">
+              <div class="k">有效帧率</div>
+              <div id="diag-hz" class="v">0.0 Hz</div>
+            </div>
+            <div class="diag-cell">
+              <div class="k">有效帧数</div>
+              <div id="diag-frames" class="v">0</div>
+            </div>
+            <div class="diag-cell">
+              <div class="k">接收字节</div>
+              <div id="diag-bytes" class="v">0</div>
+            </div>
+            <div class="diag-cell">
+              <div class="k">错帧滑移字节</div>
+              <div id="diag-bad" class="v">0</div>
+            </div>
+          </div>
+
+          <div class="metric-label">16 通道实时状态（绿=正常 · 红=削顶 · 黄=平线）</div>
+          <div id="ch-grid" class="ch-grid"></div>
+
+          <div class="metric-label" style="margin-top:10px">最近原始串口字节 (Hex)</div>
+          <div id="hex-preview" class="hex-preview">等待串口数据（正常帧应见 AB CD ... DC BA）</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">在线脑电指标（50 Hz 陷波 + 剔除坏道）</div>
+
+          <div class="metric-block">
+            <div class="metric-label">信噪比 SNR (8–14 vs 35–46 Hz)</div>
+            <div>
+              <span id="m-snr" class="metric-value">—</span>
+              <span class="metric-unit">dB</span>
+            </div>
+            <canvas id="snr-spark" class="sparkline"></canvas>
+          </div>
+
+          <div class="row spread">
+            <div class="metric-block" style="margin-bottom:0">
+              <div class="metric-label">在线 β/α</div>
+              <div id="m-ba" class="metric-value">—</div>
+            </div>
+            <div class="metric-block" style="margin-bottom:0">
+              <div class="metric-label">α 相对功率</div>
+              <div id="m-arel" class="metric-value">—</div>
+            </div>
+          </div>
+
+          <div class="hint" style="margin-top:8px;font-size:11px;color:var(--muted)">
+            已缓存原始样本：<span id="m-raw-count" style="font-family:var(--mono)">0</span> 帧
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="row spread" style="margin-bottom:8px">
+            <div class="section-title" style="margin:0">运行日志</div>
+            <button id="btn-clear-log" class="btn ghost" style="padding:2px 6px;font-size:11px">清空</button>
+          </div>
+          <div id="log-box" class="log-box"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

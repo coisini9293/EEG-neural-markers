@@ -1,0 +1,61 @@
+# Experiment A — ACE-Step 1.5 freeze draft (filled after smoke 2026-11-30)
+# Spec: docs/实验A_Suno与ACE-Step生成控制台架技术规定.docx V2.1
+
+backend: ace_step
+# Current listen-test default after 2026-11-30 XL trial; formal freeze still pending user choice.
+variant: acestep-v15-xl-turbo
+previous_smoke_variant: acestep-v15-turbo
+lm_model: acestep-5Hz-lm-1.7B
+code_root: E:\python_project\ACE-Step-1.5
+code_note: "Installed from GitHub main zip via ghfast mirror (ASCII path). EEG repo third_party copy is secondary."
+checkpoints_dir: E:\models\ace-step\checkpoints
+checkpoint_hashes_file: generation_bench/configs/checkpoint_hashes.json
+xl_turbo_path: E:\models\ace-step\checkpoints\acestep-v15-xl-turbo
+offload_to_cpu: true
+
+call_freeze:
+  task_type: text2music
+  batch_size: 1
+  duration: 60
+  bpm: [60, 80]
+  timesignature: "4"
+  keyscale: "A minor"
+  lyrics: "[Instrumental]"
+  instrumental: true
+  thinking: false
+  use_cot_metas: false
+  use_cot_caption: false
+  use_cot_language: false
+  use_cot_lyrics: false
+  use_random_seed: false
+  audio_format: wav
+  lm_backend: pt
+
+runtime:
+  conda_env: ace_step
+  python: E:\conda_envs\ace_step\python.exe
+  cloned_from: caries
+  torch: 2.14.0+cu130
+  torchaudio: 2.11.0+cu130
+  torchvision: 0.29.0+cu130
+  transformers: 4.57.6
+  diffusers: 0.37.0
+  gpu: NVIDIA GeForce RTX 4080 (16GB)
+  sample_rate_hz: 48000
+  measured_duration_sec: 60.0
+  gen_wall_time_sec: 12.27
+  dit_phase_reported_sec: 4.22
+  inference_steps_effective: "xl-turbo default (server-side; see generation_info)"
+  guidance_scale_effective: "record actual on formal runs; turbo may rewrite"
+  shift_effective: null
+  seed_smoke: 42
+  smoke_task_id: 854f9ca9-054c-4e9d-b1e7-f0ab4166fb6d
+  smoke_wav_sha256: a21e7a5035bc9b38d6a688ccf5ca91b24b0462166562dc7f37841422cfb66f8b
+  previous_v15_turbo_task_id: e95e2591-34a8-4305-a8d8-42ae5ef86e6e
+  metas_unrewritten: true
+
+notes:
+  - flash-attn not installed; ACESTEP_LM_BACKEND=pt; ACESTEP_USE_FLASH_ATTENTION=false
+  - Do not pip install/upgrade torch into ace_step; use generation_bench/configs/ace_step_pip_constraints.txt
+  - Patched low_cpu_mem_usage=False in acestep/core/generation/handler/init_service_loader.py for torch 2.14 meta-device compatibility
+  - Prefer ModelScope downloads; weights live under E:\models\ace-step\checkpoints (not in git)

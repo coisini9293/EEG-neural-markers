@@ -1,0 +1,46 @@
+[
+  {
+    "music": "Pop",
+    "n": 3,
+    "mean_delta_ba": -1.638047462144857,
+    "n_ba_down": 2,
+    "mean_delta_ta": 0.15622786612935466,
+    "n_ta_down": 1,
+    "mean_delta_alog": 0.28096947299626746,
+    "n_alog_up": 2,
+    "n_relax_like": 2
+  },
+  {
+    "music": "Lofi",
+    "n": 3,
+    "mean_delta_ba": -2.7377684588641302,
+    "n_ba_down": 2,
+    "mean_delta_ta": -0.2897373945470327,
+    "n_ta_down": 2,
+    "mean_delta_alog": -0.17465038868624147,
+    "n_alog_up": 2,
+    "n_relax_like": 2
+  },
+  {
+    "music": "古典钢琴",
+    "n": 3,
+    "mean_delta_ba": 0.8241600365419215,
+    "n_ba_down": 1,
+    "mean_delta_ta": 0.5212028938945736,
+    "n_ta_down": 1,
+    "mean_delta_alog": 2.3862531923043004,
+    "n_alog_up": 2,
+    "n_relax_like": 1
+  },
+  {
+    "music": "冥想",
+    "n": 3,
+    "mean_delta_ba": 3.3615732210448606,
+    "n_ba_down": 2,
+    "mean_delta_ta": 0.6279587014358143,
+    "n_ta_down": 0,
+    "mean_delta_alog": 1.3677998620242324,
+    "n_alog_up": 2,
+    "n_relax_like": 2
+  }
+]

@@ -1,0 +1,626 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{float}
+
+\graphicspath{{figures/}{./}}
+
+\geometry{
+left=2.5cm,
+right=2.5cm,
+top=2.5cm,
+bottom=2.5cm
+}
+
+\onehalfspacing
+
+\hypersetup{
+colorlinks=true,
+linkcolor=black,
+citecolor=black,
+urlcolor=blue
+}
+
+\title{基于 EEG 神经标志的音乐风格安抚效应量化研究}
+\author{研究者姓名}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本研究旨在探索音乐结构参数（速度、节奏规律性、音色明亮度和动态变化幅度）对安抚效应的影响，并建立基于 EEG 神经标志的安抚效能量化评价流程。研究分为探索性两阶段：第一阶段在 FACED 开源数据上对约 30 个频谱标志做描述性筛选，并在自采诱发--聆听数据上做方向匹配；第二阶段对参数化生成音乐做条件级大扫与排序。重算结果表明：主候选指标为 $\beta/\alpha$ 下降，辅指标为 $\alpha$ 相对功率（或 $\alpha_{\log}$）上升；$\theta/\alpha$ 在 FACED 与自采上实证多为下降，不宜再按``安抚时上升''锁定。约六成有效条件出现 $\beta/\alpha$ 朝安抚向变化；主观 STAI 可作辅助，但与脑电相关很弱，主客观一致关系未充分支持。本批尚无静默对照与反馈选歌检验，因此不宣称``音乐导致安抚''或``闭环选歌已完成''；第一轮筛选与评分管线已搭好，对照实验与单步反馈策略留待后续补充。
+
+\vspace{0.8em}
+\noindent\textbf{关键词：}脑电图（EEG）；音乐安抚；神经标志；$\beta/\alpha$；音乐结构参数
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%===========================================================
+\section{引言}
+%===========================================================
+
+压力被认为是损害健康的重要因素之一。长期或高水平压力与心血管疾病、慢性疼痛、焦虑、抑郁、职业倦怠及其他健康问题密切相关（APA, 2017; McEwen \& Gianaros, 2010）。传统药物干预虽然能够在部分情况下缓解焦虑和紧张症状，但可能伴随禁忌症、不良反应及依赖风险，因此，开发安全、低成本且易于实施的非药物干预措施具有重要意义（Bandelow et al., 2015; Olfson et al., 2015）。
+
+音乐聆听作为一种非侵入性、低成本的干预方式，与人类的情绪和生理状态存在密切关联，并具有潜在的安抚与减压作用（Juslin \& Västfjäll, 2008; Koelsch, 2015）。近几十年来，音乐干预逐渐应用于临床、社区及日常健康管理等场景，包括音乐治疗师主导的专业音乐治疗以及针对特定人群的音乐聆听干预。然而，目前音乐干预效果的评估仍较多依赖主观量表、行为观察和临床经验，缺乏统一、客观且可重复的生理指标。
+
+脑电图（EEG）通过放置于头皮的电极记录大脑皮层锥体细胞树突上突触后电位的累积活动，能够在毫秒级时间分辨率下捕捉脑电信号的变化（Nunez \& Srinivasan, 2006）。EEG 信号经频谱分析可提取不同频段的功率特征；文献中常将 $\alpha$ 波（8--13 Hz）功率增加与 $\beta/\alpha$ 比值下降作为较低唤醒、偏放松侧的候选指标（Klimesch, 1999; Schmidt \& Trainor, 2001），而 $\theta/\alpha$ 比值的方向依赖任务与时间窗，尚不宜先验锁定。这些神经标志为量化音乐的安抚效应提供了潜在的客观测量工具。
+
+因此，本研究通过提示词工程与 AI 音乐生成技术，系统控制速度（2 级）、节奏规律性（3 级）、音色明亮度（3 级）及动态变化幅度（3 级）四个结构参数，生成 $2 \times 3 \times 3 \times 3 = 54$ 种参数组合的音乐刺激。在此基础上，本研究聚焦于两个探索性问题：第一，不同音乐结构参数组合在脑电主指标与综合排序上能否拉开差异；第二，EEG 特征变化能否为区分安抚有效与不足提供方向线索，并与主观评分是否一致。本批完成的是第一轮筛选与评分管线；静默对照与按脑电反馈选歌的策略检验列为后续实验，不在此宣称闭环已完成。
+
+据此，研究假设如下：
+\begin{description}
+\item[H1] 不同音乐结构产生可测量的安抚效能差异；受约束的慢速与高节奏规律性组合，相对无约束或固定基线，倾向于更稳定的安抚作用（本批仅作探索性排序检验，不预先宣称已获支持）。
+\item[H2] EEG 特征变化能够区分安抚有效与不足的新生成音乐，并与主观安抚评价具有一致关系。经 FACED 描述性筛选与自采方向匹配后，主指标约定为 $\beta/\alpha$ 下降，辅指标为 $\alpha$ 相对功率（或 $\alpha_{\log}$）上升；$\theta/\alpha$ 记为探索项（实证多为下降，不再按上升锁定）。
+\item[H3] 依据 EEG 与主观评价更新生成约束或选歌规则后，新一轮音乐的综合安抚效能高于迭代前。本批未完成第二轮生成与反馈选歌对照，H3 标为后续计划。
+\end{description}
+
+%===========================================================
+\section{阶段一：EEG 神经指标探索性筛选}
+%===========================================================
+
+本阶段目的不是``证明音乐安抚有效''，而是完成候选神经标志的探索性筛选与流程质控：先在 FACED 开源情绪 EEG 上对五频段单频段与两两比值等约 30 个标志做描述性比较，再在自采诱发--聆听数据上按筛出方向做趋势匹配。FACED 由视频诱发情绪，不能外推为音乐安抚疗效。
+
+%-----------------------------------------------------------
+\subsection{FACED 数据集描述性筛选}
+%-----------------------------------------------------------
+
+FACED 是一个大规模细粒度情感计算 EEG 数据集，包含多种情绪诱发条件下的脑电记录（Chen et al., 2023）。本研究在修正通道映射（脑电通道索引 0--29，乳突参考位于 30--31）后，对 123 名被试的 PSD 特征做全组合描述性筛选，而非仅检验文献先验的三个指标。
+
+\subsubsection{数据来源与特征提取}
+
+FACED 预处理参照官方流程。在全脑及分脑区 ROI 上，由 $\delta/\theta/\alpha/\beta/\gamma$ 五频段构造约 30 个候选标志：各频段相对功率与 dB 功率（10 个），以及 10 对两两比值及其 $\log_{10}$ 变换（20 个）。在恐惧--温柔、高唤醒负性--低唤醒安抚等对比上，统计主导方向比例，并以 20 个随机种子（每次抽取约 70\% 被试）评估方向一致率。主文报告以方向比例与多种子一致性为主，不以 $p$ 值作为筛选主标准。
+
+\subsubsection{结果与分析}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\linewidth]{FACED_Neuromarkers.jpg}
+    \caption{FACED 开源数据上情绪条件与频谱标志的示意剖面（探索性）}
+    \label{一}
+\end{figure}
+重算后，约 30 个标志中约 20 个在至少部分对比上表现出一定区分度；其中方向比例与多种子一致性较好的主要包括：$\theta/\alpha$（及 $\log_{10}$）偏紧张态更高、即安抚向为下降；$\alpha$ 相对功率与 $\alpha_{\mathrm{dB}}$ 偏安抚态更高；$\gamma/\beta$、$\gamma/\alpha$ 偏紧张态更高；传统 $\beta/\alpha$ 亦呈紧张态更高、安抚向下降。不能写成``全库中只有文献先验的三个最好''。$\theta/\alpha$ 的实证方向为下降，与部分旧表述中``安抚时 $\theta/\alpha$ 上升''不一致，后续以自采同向匹配为准，且不将其纳入主判定公式。FACED 仅支持``流程可跑通、标志有候选敏感性''，不能证明音乐安抚。
+
+%-----------------------------------------------------------
+\subsection{自采数据方向匹配}
+%-----------------------------------------------------------
+
+在 FACED 描述性筛选之后，采用自采 EEG 在诱发--聆听范式下核对筛出方向是否同向，并为阶段二保留主/辅指标。本小节结论仅为探索性方向线索，不能据此进行音乐风格排名。
+
+\subsubsection{参与者}
+
+计划招募 13--24 岁健康志愿者。参与者应具有正常或矫正后的正常视力、正常听力，并能够完成完整的实验流程。本报告阶段一频谱趋势分析基于 2 次完整自采记录（被试 S01、S02；对应文件日期 20260723 与 20260725\_100920）；SVM 仅作辅助可分性检查，不以分类准确率作为安抚主证据。
+
+\subsubsection{EEG 数据采集系统与硬件组成}
+
+自采数据采用 ESP32-S3 与 LH001-99（24 位 ADC）构成的 16 通道干电极 EEG 系统，采样率为 250 Hz。电极按照国际 10--20 系统标准放置，覆盖额叶（Fz）、中央区（C3、C4、Cz）、顶叶（P3、Pz、P4）和枕叶（O1、Oz、O2）等脑区。完整硬件平台由采集端、传输端、电极与参考回路，以及上位机四部分组成，分述如下。
+
+\paragraph{采集板}
+采集板以 ESP32-S3 为主控，前端模拟数字转换采用 LH001-99 芯片（24 位 ADC）。系统按 16 通道同步采集头皮 EEG，标称采样率为 250\,Hz。芯片内部可编程增益放大器（PGA）增益可配置；修订版固件默认从较低增益起步（如 1 倍），在确认无削顶、基线稳定后再逐步提高，以避免模拟前端饱和。ADC 参考电压取芯片内部 2.5\,V 参考。采集端固件负责通道扫描、数据组帧与无线发送，并在启动时读回 RLD、PGA、SPI 等相关寄存器，便于核对配置是否生效。
+
+\paragraph{无线传输与接收棒}
+采集板与上位机之间通过低功耗蓝牙（BLE）传输。采集端将各通道 24 位 ADC 码打包为固定帧格式发送；USB 接收棒（同样基于 ESP32）负责接收 BLE 通知并经串口转发给计算机。传输协议要求采集端与接收端固件版本配套使用（字节序、单次通知帧数与 MTU 协商一致），以免出现半包或幅值错位。采集过程中可统计发包速率与丢包情况，用于工程质控。
+
+\paragraph{电极、参考与共模反馈}
+被试佩戴干电极帽，电极位点参照国际 10--20 系统。参考电极接于耳垂或乳突；右腿驱动（RLD）电极接于单侧小腿或踝部，板内 RLD/RLD2 并联后只接一口，用于共模抑制，不得把 RLD 当作普通参考电极使用。参考（REF）路径须稳定连接到前端实际使用的参考输入；参考回路接触不良时，易出现多通道共同向满量程漂移或削顶，因此佩戴后需检查接触阻抗与基线是否稳定。
+
+\paragraph{上位机与数据形态}
+计算机用于呈现刺激（游戏、音乐）、记录问卷，并保存 EEG。每次采集尽量同时保留：未滤波的原始 ADC 计数、设备/固件版本、采样率与时间戳、通道顺序，以及实验事件标记（诱发开始/结束、音乐开始/结束等）。在线端可输出经 50\,Hz 陷波、1--50\,Hz 带通与去直流处理后的数据，供实时检查；离线分析以原始数据与统一预处理流程为准。
+
+\paragraph{工程验证要点}
+正式大量采集前，按项目质控要求对硬件做台架与有帽复测，包括：短接/规定负载下的本机噪声、已知正弦信号的频率与幅值校准、连续长时间记录的采样率与丢包率、饱和与动态范围检查，以及参考/RLD 回路是否正常。只有在连续约 30 秒无满量程削顶、传输速率接近 250\,Hz、公共基线相对稳定时，才进入真人实验采集。干电极接触受发质、头皮状态与佩戴松紧影响较大，实验中需反复检查通道质量。
+
+\subsubsection{诱发刺激}
+
+我们在实验中采用多种诱发条件以获取不同脑状态的 EEG 数据：
+\begin{itemize}
+\item \textbf{游戏诱发}：通过电子游戏诱发紧张与高唤醒状态；
+\item \textbf{音乐聆听}：包括激进流行音乐、轻电子音乐、古典钢琴音乐和正念冥想音乐四种类型。
+\end{itemize}
+
+\subsubsection{实验流程}
+
+单次实验采用游戏诱发与音乐聆听交替进行的范式，全程 EEG 数据连续记录。具体流程如下：
+
+\begin{enumerate}
+    \item \textbf{第一轮：游戏诱发 + 激进流行音乐}
+    \begin{itemize}
+        \item 游戏诱发（5 分钟）：被试进行电子游戏，诱发紧张与高唤醒状态。开始时进行标记，结束时进行标记。
+        \item 休息间隔（30 秒）：被试短暂休息，平稳呼吸。
+        \item 激进流行音乐聆听（3 分钟）：播放激进流行音乐，被试自然聆听。开始时进行标记，结束时进行标记。
+        \item 休息间隔（60秒）：被试适当休息，平稳呼吸，为下一轮实验做好准备。
+    \end{itemize}
+
+    \item \textbf{第二轮：游戏诱发 + 轻电子音乐}
+    \begin{itemize}
+        \item 重复第一轮实验，仅改变播放的音乐。
+    \end{itemize}
+
+    \item \textbf{第三轮：游戏诱发 + 古典钢琴音乐}
+    \begin{itemize}
+        \item 重复第一轮实验，仅改变播放的音乐。
+    \end{itemize}
+
+    \item \textbf{第四轮：游戏诱发 + 正念冥想音乐}
+    \begin{itemize}
+        \item 重复第一轮实验，仅改变播放的音乐。
+    \end{itemize}
+\end{enumerate}
+
+该实验范式采用"紧张—放松"交替设计，每种音乐聆听前均通过游戏诱发建立可比较的紧张基线，便于分析不同音乐类型对安抚效应的差异。每轮之间设置休息间隔以降低条件间残留影响。全程 EEG 数据连续记录，在游戏诱发或音乐聆听时进行标记，方便用于后续数据分段与分析。一组完整的该实验时长约 40 分钟。
+
+\subsubsection{EEG 数据预处理}
+
+本研究对 EEG 原始数据采用五步预处理流程，具体步骤如下：
+\begin{enumerate}
+    \item \textbf{坏道检测与插值修复}。采用中值绝对偏差（Median Absolute Deviation, MAD）方法识别异常通道。首先计算全部通道所有采样点绝对值的中位数$M$，将绝对值超过$5M$的采样点标记为异常点；随后统计每个通道中异常点的占比，若占比超过30\%，则判定该通道为坏道。检测到的坏道通过 MNE-Python 内置的球面插值算法进行修复，利用相邻通道的空间信息重建该通道信号。
+
+    \item \textbf{50 Hz 陷波滤波}，用于消除工频干扰。采用 MNE-Python 的 notch\_filter 函数，以 50 Hz 为中心频率进行陷波处理，有效抑制信号中叠加的电网工频分量及其谐波。
+
+    \item \textbf{1–50 Hz 带通滤波}，保留$\theta$（4–7 Hz）、$\alpha$（8–13 Hz）和$\beta$（13–30 Hz）等主要脑电频段。该步骤同时滤除低于 1 Hz 的低频漂移（由出汗、电极移动等引起的基线漂移）和高于 50 Hz 的高频肌电噪声，确保后续分析仅包含有意义的脑电信号频段。
+
+    \item \textbf{独立成分分析（ICA）去伪迹}。采用 FastICA 算法对滤波后信号进行独立成分分解，提取 15 个独立成分，并通过三类自动检测规则识别并剔除伪迹成分：
+    \begin{itemize}
+        \item \textbf{眼电伪迹（EOG）}：以额叶 Fz 通道为参考，利用 MNE 内置的相关性检测方法识别与眨眼波形高度相关的独立成分；
+        \item \textbf{心电伪迹（ECG）}：对每个独立成分进行自相关分析，在 0.4–2.0 秒延迟范围内搜索显著峰值（高度$>$0.15，突出度$>$0.1），若检测到至少 2 个周期性峰值且相邻峰值间隔的变异系数小于 15\%，则判定为心电伪迹；
+        \item \textbf{高频噪声}：对每个独立成分进行快速傅里叶变换（FFT），若 40 Hz 以上频段的能量占总能量的比例超过 70\%，则判定为高频噪声成分。
+    \end{itemize}
+    所有被识别的伪迹成分从信号中移除，保留纯净的脑电独立成分并重构信号。
+
+    \item \textbf{平均参考重参考}。将 16 个通道的算术平均值作为新参考电位，即从每个通道信号中减去所有通道的瞬时平均值。该步骤可消除单侧参考电极引入的共模偏差，使各通道电位具有可比性，是 EEG 分析中的标准重参考方法。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{20260723_151742_采集分析.png}
+        \caption{自采 S01 神经指标分析}
+        \label{fig:data1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{20260725_100920_采集分析.png}
+        \caption{自采 S02 神经指标分析}
+        \label{fig:data2}
+    \end{minipage}
+\end{figure}
+从预处理后的 EEG 数据中提取 16 通道在 $\theta$、$\alpha$、$\beta$ 三个频段的差分熵（DE）和功率谱密度（PSD）特征，构建 48 维特征向量用于分类建模。同时通过 DE 计算 $\alpha$ 波功率相关指标，通过 PSD 计算 $\beta/\alpha$ 比值以及 $\theta/\alpha$ 比值。以音乐段相对紧邻前一段游戏诱发的变化量 $\Delta=\text{音乐}-\text{诱发}$ 进行趋势比较，结果如图~\ref{fig:deltas} 与表~\ref{tab:delta} 所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_marker_deltas.png}
+\caption{S01/S02 两份自采中，四种音乐相对前段诱发的 $\Delta\beta/\alpha$ 与 $\Delta\alpha_{\log}$}
+\label{fig:deltas}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_stage1_three_markers_trend.png}
+\caption{阶段一：四类参考音乐下 $\Delta\beta/\alpha$、$\Delta\theta/\alpha$、$\Delta\alpha_{\log}$ 的被试趋势与均值（S01/S02）}
+\label{fig:stage1-3m}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_stage1_markers_bars.png}
+\caption{阶段一 S01/S02 三神经指标均值柱状对比}
+\label{fig:stage1-bars}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{音乐相对前段诱发的频谱 $\Delta$（均值；$n=2$）}
+\label{tab:delta}
+\begin{tabular}{lcccccc}
+\toprule
+音乐 & 均值$\Delta\beta/\alpha$ & $\beta/\alpha\downarrow$ & 均值$\Delta\theta/\alpha$ & $\theta/\alpha\uparrow$ & 均值$\Delta\alpha_{\log}$ & 松弛侧$^{\ast}$ \\
+\midrule
+Pop & $-3.83$ & $2/2$ & $+1.55$ & $1/2$ & $+0.57$ & $1/2$ \\
+Lofi & $-7.49$ & $2/2$ & $+2.79$ & $2/2$ & $+2.02$ & $2/2$ \\
+古典钢琴 & $+5.92$ & $0/2$ & $-0.14$ & $1/2$ & $-0.38$ & $0/2$ \\
+冥想 & $-33.41$ & $2/2$ & $-1.17$ & $1/2$ & $+0.22$ & $1/2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent$^{\ast}$松弛侧模式指同时满足 $\Delta\beta/\alpha<0$、$\Delta\theta/\alpha>0$ 且 $\Delta\alpha_{\log}>0$。在 S01/S02 两份记录中，Lofi 同时满足 $\beta/\alpha$ 下降与 $\alpha_{\log}$ 上升；古典钢琴段方向不一致。该范式顺序固定且样本仅 2 人，不宜据此做风格疗效排序。
+
+\subsubsection{SVM 五分类：训练、划分与测试}
+
+作为辅助可分性检查（不作安抚主证据），基于自采预实验 EEG 训练支持向量机（SVM）五分类模型，区分以下五类状态：
+
+\begin{enumerate}
+\item 游戏诱发的紧张状态；
+\item 激进流行音乐聆听；
+\item 轻电子音乐聆听；
+\item 古典钢琴音乐聆听；
+\item 正念冥想音乐聆听。
+\end{enumerate}
+
+模型特征为 16 通道 $\times$ 三频段 DE 构成的 48 维秒级向量。训练数据来自预实验两份连续记录（共约 480 秒有效样本）。划分采用样本级分层随机划分：约 80\% 样本作为训练集，约 20\% 样本作为测试集。下文报告的准确率均为\textbf{测试集}结果，不包含训练集样本。正式部署时，将五类映射为二分类代理：游戏与激进流行 $\rightarrow$ 紧张；轻电子、古典钢琴、正念冥想 $\rightarrow$ 放松，用于综合量规中的起效与维持维度。
+
+\begin{table}[H]
+\centering
+\caption{预实验线性 SVM 五分类（辅助可分性；测试集准确率不作安抚主结论）}
+\label{tab:svm-test}
+\begin{tabular}{lcc}
+\toprule
+项目 & 样本规模 & 结果 \\
+\midrule
+全部有效样本 & 约 480 秒 & --- \\
+训练集（约 80\%） & 约 384 秒 & 仅用于拟合模型 \\
+测试集（约 20\%） & 约 96 秒 & 五分类准确率 \textbf{91.7\%} \\
+测试集 Macro F1 & --- & 约 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{svm_preexp_confusion.png}
+\caption{预实验 SVM 五分类混淆矩阵（测试集）}
+\label{fig:svm-cm}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{svm_preexp_class_acc.png}
+\caption{预实验 SVM 各类准确率（测试集）}
+\label{fig:svm-class}
+\end{minipage}
+\end{figure}
+
+测试集结果表明，秒级 EEG 特征上存在一定可分信息。按重筛后的候选方向核对：舒缓类音乐相对游戏诱发，$\beta/\alpha$ 下降、$\alpha$ 相对功率上升、$\gamma/\alpha$ 下降与 FACED 一致；$\theta/\alpha$ 亦多为下降，不再按上升写入安抚公式。该结论因人数少、顺序固定、无安静对照，只能作为探索性方向线索，不能比较哪种风格最好。SVM 模型随后仅用于阶段二起效/维持的辅助时序描述，不以准确率作为安抚主证据。
+
+%-----------------------------------------------------------
+\subsection{阶段一结论}
+%-----------------------------------------------------------
+
+阶段一形成探索性筛选结论：FACED 描述性筛选给出一批有区分度的频谱标志，但不能证明音乐安抚；自采方向匹配进一步支持将 $\beta/\alpha$ 下降作为主指标、$\alpha$ 上升作为辅指标；$\theta/\alpha$ 与 FACED 同向下降，记为探索项而不进主判定。上述结果为阶段二提供候选测量，而非已验证的安抚公式。
+
+%===========================================================
+\section{阶段二：音乐结构参数的安抚效能评估}
+%===========================================================
+
+基于阶段一筛选的候选 EEG 神经指标，本阶段对参数化生成音乐做条件级大扫与排序：比较不同结构参数组合在脑电主指标与综合分上的方向与高低，属于探索性观察，不能在缺少静默对照时把听前--听后变化归因于音乐。
+
+%-----------------------------------------------------------
+\subsection{研究设计}
+%-----------------------------------------------------------
+
+本阶段采用被试内实验设计，使同一被试以随机的顺序体验多种音乐条件。通过控制速度、节奏规律性、音色明亮度和动态变化幅度四个参数，使用Suno API生成 54 种参数组合的音乐刺激，并结合主观评价与 EEG 指标评估各条件的安抚效能。
+
+%-----------------------------------------------------------
+\subsection{参与者}
+%-----------------------------------------------------------
+
+参与者要求与阶段一相同（13--24 岁健康志愿者）。本批阶段二按条件目录归档；有效条件 54 个（计划 54，全部纳入）。条件记录未稳定提供可核对的被试编号时，分析单位按条件计，不作``独立被试推断''。采样率经固件与频谱核对为 250 Hz。
+
+%-----------------------------------------------------------
+\subsection{实验材料}
+%-----------------------------------------------------------
+
+\subsubsection{音乐刺激}
+通过提示词工程与 Suno API 生成纯音乐，系统控制以下四个结构参数：
+
+\begin{itemize}
+\item \textbf{速度}：2 级（60 BPM、80 BPM）；
+\item \textbf{节奏规律性}：3 级（规则、中等、复杂）；
+\item \textbf{音色明亮度}：3 级（明亮、中等、柔和）；
+\item \textbf{动态变化幅度}：3 级（大、中、小）。
+\end{itemize}
+
+共生成 $2 \times 3 \times 3 \times 3 = 54$ 种参数组合。每段音乐时长统一为 180 秒，响度标准化，提示词与参数记录完整以保证可追溯性。
+
+\subsubsection{主观评价工具}
+主观量表仅作辅助判断，不单独作为安抚因果证据：
+\begin{itemize}
+\item STAI-S（状态焦虑量表）：Spielberger 状态-特质焦虑量表中的状态分量表。本批归档问卷按 20 个条目、5 级 Likert 计分，总分按实现记录为约 20--100 分量级（分数越高表示当前焦虑水平越高）；下文报告听前--听后变化时与归档字段一致核算，不以错误量程表述。
+\end{itemize}
+
+%-----------------------------------------------------------
+\subsection{实验流程}
+%-----------------------------------------------------------
+
+单次实验流程如下：
+
+\begin{enumerate}
+\item 通过游戏诱发被试的情绪（3分钟）
+\item 完成音乐舒缓前的主观量表；
+\item 音乐结束后立即完成主观评分；
+\item 充分休息（wash-out），降低条件间残留影响；
+\item 以随机或平衡顺序完成其余音乐条件；
+\end{enumerate}
+
+完整实验时长随条件数量变化；长时程采集可能引入疲劳与练习效应，本批未单独控制，结果解释需谨慎。
+
+%-----------------------------------------------------------
+\subsection{综合安抚效能量规}
+%-----------------------------------------------------------
+
+建立五维加权评分，用于对本批条件做排序与筛选，不将其解释为已验证的客观安抚效能终点。主观维权重较高，故综合分不宜再与问卷做``相互验证''相关。各维度得分先统一到 $[0,100]$，再按权重求和：
+\begin{equation}
+E = 0.40\,S_{\mathrm{subj}} + 0.30\,S_{\mathrm{eeg}} + 0.10\,S_{\mathrm{onset}} + 0.10\,S_{\mathrm{maintain}} + 0.10\,S_{\mathrm{repeat}}.
+\end{equation}
+若五个子分均为 100，则 $E=100$；某一项无效则为 0，该项对总分贡献为 0。下面给出各分项的具体计算方式（与本项目评分实现一致）。
+
+\subsubsection{主观状态变化分 $S_{\mathrm{subj}}$（权重 40\%）}
+
+记听前、听后 STAI-S 总分分别为 $A_{\mathrm{pre}}$、$A_{\mathrm{post}}$（分数越高焦虑越强）。改善比例为
+\begin{equation}
+S_{\mathrm{subj}} = \mathrm{clip}\!\left(\max\!\left(0,\ \frac{A_{\mathrm{pre}}-A_{\mathrm{post}}}{A_{\mathrm{pre}}}\times 100\right),\ 0,\ 100\right),
+\end{equation}
+其中 $\mathrm{clip}(x,0,100)$ 表示把数值截断到 $[0,100]$。含义：$A_{\mathrm{pre}}>A_{\mathrm{post}}$ 表示焦虑下降，比例越大分越高；若焦虑上升，则记 0 分。
+
+\textbf{算例：}若 $A_{\mathrm{pre}}=70$、$A_{\mathrm{post}}=56$，则
+\[
+S_{\mathrm{subj}}=\frac{70-56}{70}\times 100=20.
+\]
+
+\subsubsection{EEG 特征变化分 $S_{\mathrm{eeg}}$（权重 30\%）}
+
+主分析安抚方向锁定为：
+\begin{equation}
+d_{\beta/\alpha}=-1,\quad d_{\alpha_{\log}}=+1,
+\end{equation}
+即 $\beta/\alpha$ 下降、$\alpha_{\log}$（或 $\alpha$ 相对功率）上升计为朝安抚方向。$\theta/\alpha$ 在 FACED 与自采重算中实证多为下降，不再按上升计分；正文仅保留 $\beta/\alpha$ 与 $\alpha$ 相关量进入主/辅判定。对每一计分指标先计算有方向的相对变化
+\begin{equation}
+c_j = \max\!\left(0,\ d_j\cdot\frac{x_{j,\mathrm{post}}-x_{j,\mathrm{pre}}}{|x_{j,\mathrm{pre}}|}\times 100\right),
+\end{equation}
+再取平均并做 Min-Max 映射到 0--100：
+\begin{equation}
+S_{\mathrm{eeg}} = \mathrm{clip}\!\left(\frac{\bar{c}-L}{U-L}\times 100,\ 0,\ 100\right).
+\end{equation}
+当前取 $L=0$、$U=200$。与仅用绝对值幅度的旧实现相比，反向变化（如 $\beta/\alpha$ 上升）不再加分。
+
+\subsubsection{起效速度分 $S_{\mathrm{onset}}$（权重 10\%）}
+
+先用冻结的 SVM 二分类模型对音乐段逐秒打标签：紧张 $=0$，放松 $=1$。定义\textbf{起效时刻} $t_{\mathrm{onset}}$ 为：首次出现``连续 $K=10$ 秒均为放松''的起始秒；若全程未出现，则 $S_{\mathrm{onset}}=0$。设音乐总时长为 $T$（秒），则
+\begin{equation}
+S_{\mathrm{onset}} = \mathrm{clip}\!\left(\left(1-\frac{t_{\mathrm{onset}}}{T}\right)\times 100,\ 0,\ 100\right).
+\end{equation}
+含义：起效越早分越高；一开始就连续放松则接近 100 分。
+
+\textbf{算例：}若 $T=180$、$t_{\mathrm{onset}}=30$，则
+\[
+S_{\mathrm{onset}}=\left(1-\frac{30}{180}\right)\times 100\approx 83.3.
+\]
+
+\subsubsection{维持时间分 $S_{\mathrm{maintain}}$（权重 10\%）}
+
+在 $t_{\mathrm{onset}}$ 之后，寻找首次``连续 $K=10$ 秒均为紧张''的起点，记结束时刻为 $t_{\mathrm{end}}$；若直到音乐结束仍保持放松，则 $t_{\mathrm{end}}=T$。维持时长 $D=t_{\mathrm{end}}-t_{\mathrm{onset}}$，
+\begin{equation}
+S_{\mathrm{maintain}} = \mathrm{clip}\!\left(\frac{D}{T}\times 100,\ 0,\ 100\right).
+\end{equation}
+若从未起效，则 $S_{\mathrm{maintain}}=0$。
+
+\textbf{算例：}若 $T=180$、$t_{\mathrm{onset}}=30$、$t_{\mathrm{end}}=150$，则 $D=120$，
+\[
+S_{\mathrm{maintain}}=\frac{120}{180}\times 100\approx 66.7.
+\]
+
+\subsubsection{重复一致性分 $S_{\mathrm{repeat}}$（权重 10\%）}
+
+设计上同一条件可重复三次（a/b/c）以估计一致性。本批实际几乎仅有 a 次数据、缺少 b/c，故 $S_{\mathrm{repeat}}$ 全部记 0，不参与条件间区分，也不能据此声称已测重复一致性。
+
+\subsubsection{综合分汇总}
+
+五个子分算出后按式 (1) 加权得到 $E$，用于本批排序。主解释优先看 $\beta/\alpha$ 等频谱方向；问卷为辅助。重算中另比较多套脑电/主观权重及 20 种子稳定性：动态水平 D2 在多种权重下较稳；速度与节奏规律性随权重变化（纯脑电权重更偏慢速等，纳入主观后结论可改变），故 H1 的方向性预测未稳获支持。起效/维持依赖 SVM 时序，仅作辅助。
+
+%-----------------------------------------------------------
+\subsection{结果与分析}
+%-----------------------------------------------------------
+
+\subsubsection{SVM 辅助可分性（非主证据）}
+
+在正式实验相关数据段上，SVM 二分类代理显示音乐聆听段存在一定可分信息（音乐段平均准确率约 77.5\%，会话加权约 62.0\%），但存在偏``放松''倾向，不宜作为安抚判定金标准；主结论仍看频谱方向与条件排序。图~\ref{fig:svm-exp52} 仅作附录式展示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{svm_exp52_session_acc.png}
+\caption{阶段二各条件上 SVM 二分类代理准确率分布（辅助）}
+\label{fig:svm-exp52}
+\end{figure}
+
+\subsubsection{不同音乐结构的探索性比较}
+
+比较受约束生成音乐在综合分与脑电主指标上的差异。经质控后有效条件 54 个（计划 54）。综合分 $E$ 用于本批排序（图~\ref{fig:top10}）；脑电主指标以 $\beta/\alpha$ 方向为主。重算后约 57.4\%（31/54）条件 $\beta/\alpha$ 朝安抚向下降。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_stage2_top10.png}
+\caption{综合分 $E$ 排名靠前的参数条件}
+\label{fig:top10}
+\end{figure}
+
+按 Tempo、Rhythm、Brightness、Dynamics 报告边际均值与排序（图~\ref{fig:param}、图~\ref{fig:E-param}、表~\ref{tab:factor}），不做 Kruskal--Wallis 等推断检验。旧稿中速度因素 $p=0.0005$ 的``显著''叙事作废：中速组归档均分可高于慢速组，但日期与顺序可能混杂，且重算多权重下纯脑电与偏主观权重对 T/R 的偏好不一致，故 H1``慢速+高规律更好''未稳获支持。动态水平在多种子重算中以 D2 较稳。神经指标方向统一用听前--听后图与条件比例描述（图~\ref{fig:pre-post}）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_stage2_param_means.png}
+\caption{综合分 $E$ 在各参数水平上的边际均值}
+\label{fig:param}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_E_by_param_trend.png}
+\caption{最终综合分 $E$ 随参数水平的变化趋势}
+\label{fig:E-param}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_markers_pre_post.png}
+\caption{神经指标听前$\rightarrow$听后变化（探索性）。主看 $\beta/\alpha$ 下降与 $\alpha$ 相关量上升；$\theta/\alpha$ 按重筛不再锁定为上升。}
+\label{fig:pre-post}
+\end{figure}
+
+如图~\ref{fig:pre-post} 及重算所示：主指标 $\beta/\alpha$ 约六成条件朝安抚向下降；辅指标 $\alpha$ 相关量在自采与部分条件上方向支持上升；$\theta/\alpha$ 按 FACED/实验1 重筛记为下降探索项，不进主判定。因无静默对照，上述听前--听后变化不能直接归因于音乐。
+
+\begin{table}[htbp]
+\centering
+\caption{综合分 $E$ 按参数水平的均值（描述性；$n$ 为条件数，非独立被试数）}
+\label{tab:factor}
+\begin{tabular}{ll}
+\toprule
+因素 & 水平均值 \\
+\midrule
+Tempo & T1=23.79，T2=35.07 \\
+Rhythm & R1=29.00，R2=28.78，R3=30.49 \\
+Brightness & B1=29.19，B2=29.61，B3=29.48 \\
+Dynamics & D1=28.46，D2=31.79，D3=28.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{EEG 与主观评价：辅助关系与不一致}
+
+听前到听后，STAI 可见平均下降（归档约 15 分量级），但问卷仅作辅助。重算中脑电核心综合分与 STAI 改善率相关很弱（约 $r\approx -0.15$），$\beta/\alpha$ 与 STAI 亦接近无关。综合分 $E$ 因含主观维权重，不宜再与问卷做相互验证。解释为小样本、短时干预下主客观可分离；H2 中``与主观评价一致''半句未充分支持。问卷改善在无静默对照时也不能归因于音乐。
+
+\subsubsection{实施路径与现状（H3 未检验）}
+
+本批完成第一轮参数筛选与评分管线搭建；尚未完成第二轮生成迭代，也尚未完成按脑电反馈选下一首相对随机/固定的对照（对应 H3）。相关检验见下文``后续验证计划''，此处不宣称工程闭环已完成。
+
+%===========================================================
+\section{讨论}
+%===========================================================
+
+\subsection{主要发现}
+
+各模块分工如下：FACED 完成描述性标志筛选；实验1提供自建设备上的方向匹配；实验2完成参数大扫与条件排序。综合重算：主指标 $\beta/\alpha$ 下降、辅指标 $\alpha$ 上升方向较稳；$\theta/\alpha$ 实证多为下降，不进主判定。约六成有效条件 $\beta/\alpha$ 朝安抚向；STAI 可下降但与脑电弱相关，H2 主观一致部分未充分支持。H1 方向性预测未稳获支持。因无静默对照，不能将变化归因于音乐；H3/反馈选歌尚未检验。
+
+\subsection{研究贡献}
+
+本研究贡献主要在方法管线：参数化生成、EEG 主指标筛选、条件级评分与排序，以及把问卷降为辅助并如实报告主客观分离。本批不宣称已建成可检验的完整工程闭环，也不宣称已证明音乐导致安抚。
+
+\subsection{局限性与未来方向}
+
+\begin{itemize}
+\item 样本量小、分析多为条件级，结论均为探索性；
+\item 无静默/休息对照，听前--听后变化可能含诱发后自然恢复；
+\item EEG 与 STAI 弱相关，主客观可分离；问卷不能硬撑或否定脑电主结论；
+\item 缺少 b/c 复测，重复一致性维为空；顺序与疲劳未充分平衡；
+\item SVM 准确率不作安抚金标准；
+\item H3 未检验：尚未做第二轮生成迭代与反馈选歌对照。
+\end{itemize}
+
+\subsection{后续验证计划（结果待补）}
+
+在开跑前写死方案：主指标为开歌后约 10--40\,s 相对听前约 30\,s 的 $\Delta(\beta/\alpha)$（下降为安抚向）；辅看 $\alpha$；问卷仍为辅助。先验曲全文统一为事先指定的一首（建议与重算脑电排序靠前条件一致，如 T1R1B1D2，开跑前锁定文件名后不再更换）。
+
+实验 A（静默对照）：至少约 6 名可用志愿者；每人完成先验曲聆听与等长安静对照（顺序轮换）。结果栏待补。若过关，可表述：相对安静，先验曲使主指标朝安抚向变化，听前--听后改变不能仅归因于随时间自然恢复。
+
+实验 B（单步选歌）：在 A 说得通后进行；臂别为按脑电反馈选歌、随机、固定。候选曲库事先写死 10 首（探索排序中偏安抚与偏不足条件各约 5 首，例如好侧 T1R1B1D2、T1R3B2D2、T2R2B1D3、T2R1B1D1、T1R2B1D3；差侧 T1R3B1D1、T1R1B2D3、T1R3B2D3、T2R3B2D2、T1R2B1D2）。结果栏待补。若反馈臂在主指标上优于随机与固定，可表述单步反馈选歌具有可检验增益。
+
+%===========================================================
+\section{结论}
+%===========================================================
+
+在 FACED 描述性筛选与自采探索中，$\beta/\alpha$ 下降与 $\alpha$ 上升可作为主/辅候选指标；$\theta/\alpha$ 实证多为下降，不宜按旧假设锁定上升。参数大扫（有效 54 条件）显示条件可排序，约六成 $\beta/\alpha$ 朝安抚向；STAI 作辅助且与脑电弱相关，H2 之主观一致部分未充分支持。因缺静默对照与反馈策略检验，本批不作``音乐导致安抚''或``反馈选歌更优''的结论；第一轮筛选与评分管线已搭好，上述因果与策略论断留待实验 A、B 补全。
+
+%===========================================================
+\section*{参考文献}
+%===========================================================
+\begin{thebibliography}{99}
+
+\bibitem{apa2017}
+American Psychological Association.
+(2017).
+\textit{Stress in America: Coping with Change}.
+American Psychological Association.
+
+\bibitem{mcewen2010}
+McEwen, B. S., \& Gianaros, P. J.
+(2010).
+Central role of the brain in stress and adaptation: Links to socioeconomic status, health, and disease.
+\textit{Annals of the New York Academy of Sciences}, 1186(1), 190--222.
+
+\bibitem{bandelow2015}
+Bandelow, B., Michaelis, S., \& Wedekind, D.
+(2017).
+Treatment of anxiety disorders.
+\textit{Dialogues in Clinical Neuroscience}, 19(2), 93--107.
+
+\bibitem{olfson2015}
+Olfson, M., King, M., \& Schoenbaum, M.
+(2015).
+Benzodiazepine use in the United States.
+\textit{JAMA Psychiatry}, 72(2), 136--142.
+
+\bibitem{juslin2008}
+Juslin, P. N., \& Västfjäll, D.
+(2008).
+Emotional responses to music: The need to distinguish between induction and activation.
+\textit{Behavioral and Brain Sciences}, 31(5), 559--575.
+
+\bibitem{koelsch2015}
+Koelsch, S.
+(2015).
+Music-evoked emotions: Principles, brain correlates, and implications for therapy.
+\textit{Nature Reviews Neuroscience}, 16, 170--180.
+
+\bibitem{nunez2006}
+Nunez, P. L., \& Srinivasan, R.
+(2006).
+\textit{Electric Fields of the Brain: The Neurophysics of EEG}.
+Oxford University Press.
+
+\bibitem{klimesch1999}
+Klimesch, W.
+(1999).
+EEG alpha and theta oscillations reflect cognitive and memory performance: A review and analysis.
+\textit{Brain Research Reviews}, 29(2--3), 169--195.
+
+\bibitem{schmidt2001}
+Schmidt, L. A., \& Trainor, L. J.
+(2001).
+Frontal brain electrical activity (EEG) distinguishes valence and intensity of musical emotions.
+\textit{Cognition and Emotion}, 15(4), 487--500.
+
+\bibitem{bernardi2006}
+Bernardi, L., Porta, C., \& Sleight, P.
+(2006).
+Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: The importance of silence.
+\textit{Heart}, 92(4), 445--452.
+
+\bibitem{thoma2013}
+Thoma, M. V., La Marca, R., Nater, U. M., et al.
+(2013).
+The effect of music on the human stress response.
+\textit{PLoS ONE}, 8(8), e70156.
+
+\bibitem{juslin2019}
+Juslin, P. N.
+(2019).
+Musical emotions explained: Unlocking the secrets of musical affect.
+\textit{Annual Review of Psychology}, 70, 417--442.
+
+\bibitem{dewitte2020}
+de Witte, M., Spruit, A., Hooren, S., Moonen, X., \& Stams, G. J.
+(2020).
+Effects of music interventions on stress-related outcomes: A systematic review and two meta-analyses.
+\textit{Health Psychology Review}, 14(2), 294--324.
+
+\bibitem{chen2023}
+Chen, J., et al.
+(2023).
+A large finer-grained affective computing EEG dataset.
+\textit{Scientific Data}, 10, 740.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,52 @@
+\contentsline {section}{\numberline {1}引言}{4}{section.1}%
+\contentsline {section}{\numberline {2}阶段一：EEG 神经指标探索性筛选}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}FACED 数据集描述性筛选}{5}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}数据来源与特征提取}{5}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}结果与分析}{6}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}自采数据方向匹配}{6}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}参与者}{6}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}EEG 数据采集系统与硬件组成}{7}{subsubsection.2.2.2}%
+\contentsline {paragraph}{采集板}{7}{section*.2}%
+\contentsline {paragraph}{无线传输与接收棒}{7}{section*.3}%
+\contentsline {paragraph}{电极、参考与共模反馈}{7}{section*.4}%
+\contentsline {paragraph}{上位机与数据形态}{7}{section*.5}%
+\contentsline {paragraph}{工程验证要点}{7}{section*.6}%
+\contentsline {subsubsection}{\numberline {2.2.3}诱发刺激}{7}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}实验流程}{8}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}EEG 数据预处理}{8}{subsubsection.2.2.5}%
+\contentsline {subsubsection}{\numberline {2.2.6}结果}{9}{subsubsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.3}阶段一小结}{10}{subsection.2.3}%
+\contentsline {section}{\numberline {3}阶段二：音乐结构参数的安抚效能评估}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}研究设计与参与者}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}实验材料}{10}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}音乐刺激}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}主观评价工具}{11}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}实验流程}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}综合安抚效能量规}{11}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}主观状态变化分 $S_{\mathrm {subj}}$（权重 40\%）}{11}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}EEG 特征变化分 $S_{\mathrm {eeg}}$（权重 30\%）}{12}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}起效速度分 $S_{\mathrm {onset}}$（权重 10\%）}{12}{subsubsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.4}维持时间分 $S_{\mathrm {maintain}}$（权重 10\%）}{12}{subsubsection.3.4.4}%
+\contentsline {subsubsection}{\numberline {3.4.5}重复一致性分 $S_{\mathrm {repeat}}$（权重 10\%）}{13}{subsubsection.3.4.5}%
+\contentsline {subsubsection}{\numberline {3.4.6}综合分汇总与多权重检查}{13}{subsubsection.3.4.6}%
+\contentsline {subsection}{\numberline {3.5}结果与分析}{13}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}EEG 与主观评价}{15}{subsubsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.6}阶段二小结}{15}{subsection.3.6}%
+\contentsline {section}{\numberline {4}阶段三：L9 正交代表曲与静默对照}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}代表曲选择}{15}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}参与者与排班}{15}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}实验流程与测量}{16}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}结果}{16}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}数据质量}{16}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}音乐与静默的区分}{16}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}代表曲排序与跨人复现}{17}{subsubsection.4.4.3}%
+\contentsline {subsubsection}{\numberline {4.4.4}结构参数效应}{18}{subsubsection.4.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.5}实测声学特征}{18}{subsubsection.4.4.5}%
+\contentsline {subsubsection}{\numberline {4.4.6}主观评价}{19}{subsubsection.4.4.6}%
+\contentsline {section}{\numberline {5}讨论}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}多标志比单一 $\beta /\alpha $ 更能区分音乐与自然平复}{19}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}速度与动态幅度的作用}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}主观与客观的分离}{20}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}局限性}{20}{subsection.5.4}%
+\contentsline {section}{\numberline {6}结论}{20}{section.6}%
+\contentsline {section}{\numberline {A}阶段一 SVM 五分类模型}{22}{appendix.A}%

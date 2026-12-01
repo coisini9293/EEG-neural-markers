@@ -1,0 +1,76 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.DS_Store
+*.pt
+*.pth
+*.joblib
+
+# 以下规则合并自远程仓库 coisini9293/EEG-neural-markers
+.env
+.env.*
+generation_bench/configs/ace_step_local.env
+/zzz/
+data/
+results/
+materials/
+*.mat
+*.mp3
+*.wav
+*.npy
+ace_step/accept/
+ace_step/reject/
+ace_step/paired/
+ace_step/raw/
+ace_step/pre_d/
+ace_step/measures/
+ace_step/logs/
+generation_bench/outputs/
+*.pyc
+.vscode/
+outputs/
+callbacks/
+
+# ===== 以下为建立 git 仓库时补充：受试者数据、录音、密钥、大文件、本机别名 =====
+# 受试者原始数据与录音（含个人信息，不进仓库）
+data/
+zzz/
+code/student/Data/
+code/student/Pre-processing/
+code/student/zzz/
+*.aac
+*.m4a
+*.edf
+*.bdf
+*.fif
+*.pkl
+*.h5
+*.ckpt
+# 密钥（.env 里有 SUNO_API_KEY、DASHSCOPE_API_KEY）
+.env
+.env.*
+# 压缩包（体积大，含生成音频）
+*.zip
+# 日志与本机临时产物
+*.log
+.arduino-build/
+.venv-docs/
+eeg-s07-rerun/
+suno/
+缺格补曲_12首_20261129/
+# 根目录指向 code/ 的软链接（Windows 克隆时会损坏，且内容已在 code/ 下）
+/analysis
+/eeg-lab
+/faced
+/self_network_states
+/tests
+/学生代码
+/情绪安抚音乐生成
+/机电代码
+/results_*
+
+# 误生成的空文件
+/-

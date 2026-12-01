@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STAI-S 状态焦虑量表</title>
+  <meta name="description" content="简易 STAI-S（状态焦虑）量表，输出 20–80 焦虑评分，用于情绪安抚音乐实验前后测。">
+  <meta name="generator" content="Kami">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --brand: #1B365D;
+      --brand-light: #2D5A8A;
+      --parchment: #f5f4ed;
+      --ink: #1a1a18;
+      --muted: #6b6a63;
+      --line: #d9d7cb;
+      --card: #fbfaf4;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Charter, Georgia, serif;
+      --sans: var(--serif);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.55;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(27, 54, 93, 0.06), transparent 42%),
+        linear-gradient(180deg, #f7f6ef 0%, var(--parchment) 38%, #f1efe6 100%);
+    }
+
+    .shell {
+      width: min(720px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      color: var(--brand);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand);
+    }
+
+    .lead {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      padding: 1.4rem 1.5rem 1.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress {
+      height: 3px;
+      background: var(--line);
+      margin: 0 0 1.4rem;
+      overflow: hidden;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      transform-origin: left center;
+    }
+
+    .screen { display: none; }
+    .screen.is-active { display: block; }
+
+    .item-no {
+      margin: 0 0 0.5rem;
+      color: var(--brand);
+      font-size: 0.9rem;
+    }
+
+    .item-text {
+      margin: 0 0 1.25rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .option {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fffef9;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option:hover,
+    .option:focus-visible {
+      border-color: var(--brand);
+      outline: none;
+      background: #f3f1e8;
+    }
+
+    .option.is-selected {
+      border-color: var(--brand);
+      box-shadow: inset 3px 0 0 var(--brand);
+      background: #eef2f6;
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #f7f6ef;
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 0.7rem 1.15rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--brand-light); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--brand);
+    }
+
+    .btn-ghost:hover { background: #eef2f6; }
+
+    .note {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .score-block {
+      display: grid;
+      gap: 1rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .score-value {
+      font-size: clamp(3rem, 10vw, 4.5rem);
+      line-height: 1;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-unit {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .level {
+      display: inline-block;
+      border: 1px solid var(--brand);
+      color: var(--brand);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      padding: 0.85rem 1rem;
+      background: #fffef9;
+    }
+
+    .stat .k {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat .v {
+      color: var(--brand);
+      font-size: 1.15rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem;
+      background: #141413;
+      color: #f5f4ed;
+      overflow: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .history {
+      margin-top: 1.35rem;
+      border-top: 1px solid var(--line);
+      padding-top: 1.1rem;
+    }
+
+    .history h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand);
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .history-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+      border: 1px solid var(--line);
+      background: #fffef9;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .history-list .score {
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .history-empty {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" id="app">
+    <p class="eyebrow">情绪安抚音乐实验 · 主观测量</p>
+    <h1>STAI-S 状态焦虑量表</h1>
+    <p class="lead">请根据你<strong>此刻</strong>的感受作答。共 20 题，完成后输出 20–100 分状态焦虑评分，并自动保存到本机。</p>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <section class="screen is-active panel" id="screenIntro" data-screen="intro">
+      <div class="meta-row">
+        <span>题量：20</span>
+        <span>选项：1–5</span>
+        <span>得分区间：20–100</span>
+      </div>
+      <p>作答时请选择最符合当前感受的一项：</p>
+      <ol>
+        <li>完全没有</li>
+        <li>有些</li>
+        <li>中等程度</li>
+        <li>比较明显</li>
+        <li>非常明显</li>
+      </ol>
+      <p class="note">本页为实验用简易实现：题干采用 STAI Form Y-1（状态焦虑）常用中文表述；选项扩展为 5 级以便更细粒度记录。正式发表或临床用途请遵守原量表版权与授权要求。</p>
+      <div class="nav">
+        <button class="btn" id="btnStart" type="button">开始作答</button>
+        <button class="btn btn-ghost" id="btnExportAll" type="button">导出全部记录</button>
+        <button class="btn btn-ghost" id="btnClearAll" type="button">清空本地记录</button>
+      </div>
+      <div class="history">
+        <h2>本地记录</h2>
+        <p class="history-empty" id="historyEmpty">暂无保存记录。</p>
+        <ul class="history-list" id="historyList" hidden></ul>
+      </div>
+    </section>
+
+    <section class="screen panel" id="screenItem" data-screen="item" hidden>
+      <p class="item-no" id="itemNo">第 1 / 20 题</p>
+      <p class="item-text" id="itemText"></p>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="itemText"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="btnPrev" type="button">上一题</button>
+        <button class="btn" id="btnNext" type="button" disabled>下一题</button>
+      </div>
+    </section>
+
+    <section class="screen panel" id="screenResult" data-screen="result" hidden>
+      <p class="eyebrow">结果</p>
+      <div class="score-block">
+        <div class="score-hero">
+          <span class="score-value" id="scoreValue">0</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div><span class="level" id="scoreLevel">—</span></div>
+        <p id="scoreExplain" class="lead" style="margin:0"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat"><span class="k">原始题分合计</span><span class="v" id="rawSum">—</span></div>
+        <div class="stat"><span class="k">反向题数量</span><span class="v">10 / 20</span></div>
+        <div class="stat"><span class="k">完成时间</span><span class="v" id="finishedAt">—</span></div>
+        <div class="stat"><span class="k">本地保存</span><span class="v" id="saveStatus">自动保存</span></div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="btnCopy" type="button">复制结果 JSON</button>
+        <button class="btn btn-ghost" id="btnDownload" type="button">下载本条记录</button>
+        <button class="btn btn-ghost" id="btnRestart" type="button">重新作答</button>
+      </div>
+      <pre id="resultJson" aria-live="polite"></pre>
+      <p class="footer-note">参考分级仅用于实验记录：20–46 较低 · 47–55 中等 · 56–100 较高。阈值可按预实验调整。记录保存在浏览器 localStorage。</p>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * STAI Form Y-1（状态焦虑）常用中文题项。
+     * reverse=true 为焦虑缺失项；5 级选项下计分为 6 - 选项分。
+     */
+    const ITEMS = [
+      { id: 1, text: "我感到心情平静", reverse: true },
+      { id: 2, text: "我感到安全", reverse: true },
+      { id: 3, text: "我是紧张的", reverse: false },
+      { id: 4, text: "我感到紧张拘束", reverse: false },
+      { id: 5, text: "我感到安逸", reverse: true },
+      { id: 6, text: "我感到烦乱", reverse: false },
+      { id: 7, text: "我现在正烦恼，感到所未有的不幸", reverse: false },
+      { id: 8, text: "我感到满意", reverse: true },
+      { id: 9, text: "我感到害怕", reverse: false },
+      { id: 10, text: "我感到舒适", reverse: true },
+      { id: 11, text: "我有自信心", reverse: true },
+      { id: 12, text: "我觉得神经过敏", reverse: false },
+      { id: 13, text: "我极度紧张不安", reverse: false },
+      { id: 14, text: "我优柔寡断", reverse: false },
+      { id: 15, text: "我是轻松的", reverse: true },
+      { id: 16, text: "我感到心满意足", reverse: true },
+      { id: 17, text: "我是烦恼的", reverse: false },
+      { id: 18, text: "我感到慌乱", reverse: false },
+      { id: 19, text: "我感觉镇定", reverse: true },
+      { id: 20, text: "我感到愉快", reverse: true },
+    ];
+
+    const CHOICES = [
+      { value: 1, label: "1 · 完全没有" },
+      { value: 2, label: "2 · 有些" },
+      { value: 3, label: "3 · 中等程度" },
+      { value: 4, label: "4 · 比较明显" },
+      { value: 5, label: "5 · 非常明显" },
+    ];
+
+    const STORAGE_KEY = "stai-s-records-v1";
+    const answers = Array(ITEMS.length).fill(null);
+    let index = 0;
+    let resultPayload = null;
+    let advancing = false;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const els = {
+      intro: document.getElementById("screenIntro"),
+      item: document.getElementById("screenItem"),
+      result: document.getElementById("screenResult"),
+      progressBar: document.getElementById("progressBar"),
+      itemNo: document.getElementById("itemNo"),
+      itemText: document.getElementById("itemText"),
+      options: document.getElementById("options"),
+      btnStart: document.getElementById("btnStart"),
+      btnPrev: document.getElementById("btnPrev"),
+      btnNext: document.getElementById("btnNext"),
+      btnCopy: document.getElementById("btnCopy"),
+      btnDownload: document.getElementById("btnDownload"),
+      btnRestart: document.getElementById("btnRestart"),
+      btnExportAll: document.getElementById("btnExportAll"),
+      btnClearAll: document.getElementById("btnClearAll"),
+      scoreValue: document.getElementById("scoreValue"),
+      scoreLevel: document.getElementById("scoreLevel"),
+      scoreExplain: document.getElementById("scoreExplain"),
+      rawSum: document.getElementById("rawSum"),
+      finishedAt: document.getElementById("finishedAt"),
+      saveStatus: document.getElementById("saveStatus"),
+      resultJson: document.getElementById("resultJson"),
+      historyEmpty: document.getElementById("historyEmpty"),
+      historyList: document.getElementById("historyList"),
+    };
+
+    function scoredValue(item, raw) {
+      return item.reverse ? 6 - raw : raw;
+    }
+
+    function interpret(score) {
+      if (score <= 46) {
+        return {
+          level: "较低状态焦虑",
+          explain: "当前主观状态焦虑偏低，可作为较平静基线或安抚后状态参考。",
+        };
+      }
+      if (score <= 55) {
+        return {
+          level: "中等状态焦虑",
+          explain: "当前处于中等状态焦虑区间，适合作为干预前后的对比记录。",
+        };
+      }
+      return {
+        level: "较高状态焦虑",
+        explain: "当前主观状态焦虑偏高；若用于音乐安抚实验，建议记录前后测差值。",
+      };
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.error("读取本地记录失败", error);
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function appendRecord(payload) {
+      const records = loadRecords();
+      records.unshift(payload);
+      saveRecords(records);
+      renderHistory();
+    }
+
+    function downloadJson(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderHistory() {
+      const records = loadRecords();
+      els.historyList.innerHTML = "";
+      if (!records.length) {
+        els.historyEmpty.hidden = false;
+        els.historyList.hidden = true;
+        return;
+      }
+      els.historyEmpty.hidden = true;
+      els.historyList.hidden = false;
+      records.slice(0, 20).forEach((row) => {
+        const li = document.createElement("li");
+        const left = document.createElement("span");
+        left.textContent = new Date(row.finishedAt).toLocaleString("zh-CN");
+        const right = document.createElement("span");
+        right.className = "score";
+        right.textContent = `${row.score} · ${row.level}`;
+        li.append(left, right);
+        li.title = "点击查看该条 JSON";
+        li.style.cursor = "pointer";
+        li.addEventListener("click", () => {
+          els.resultJson.textContent = JSON.stringify(row, null, 2);
+          resultPayload = row;
+          els.scoreValue.textContent = String(row.score);
+          els.scoreLevel.textContent = row.level;
+          els.scoreExplain.textContent = row.explain;
+          els.rawSum.textContent = String(
+            (row.items || []).reduce((sum, item) => sum + Number(item.raw || 0), 0),
+          );
+          els.finishedAt.textContent = new Date(row.finishedAt).toLocaleString("zh-CN");
+          els.saveStatus.textContent = "来自本地记录";
+          showScreen("result");
+        });
+        els.historyList.appendChild(li);
+      });
+    }
+
+    function computeResult() {
+      const itemScores = ITEMS.map((item, i) => {
+        const raw = answers[i];
+        return {
+          id: item.id,
+          text: item.text,
+          reverse: item.reverse,
+          raw,
+          scored: scoredValue(item, raw),
+        };
+      });
+      const score = itemScores.reduce((sum, row) => sum + row.scored, 0);
+      const info = interpret(score);
+      const finishedAt = new Date().toISOString();
+      return {
+        id: `stai_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        scale: "STAI-S",
+        form: "Y-1-5point",
+        choiceMax: 5,
+        score,
+        min: 20,
+        max: 100,
+        level: info.level,
+        explain: info.explain,
+        finishedAt,
+        items: itemScores,
+      };
+    }
+
+    function setProgress() {
+      const answered = answers.filter((v) => v !== null).length;
+      const pct = (answered / ITEMS.length) * 100;
+      gsap.to(els.progressBar, {
+        width: `${pct}%`,
+        duration: reduceMotion ? 0 : 0.35,
+        ease: "power2.out",
+      });
+    }
+
+    function showScreen(name) {
+      const map = { intro: els.intro, item: els.item, result: els.result };
+      Object.entries(map).forEach(([key, node]) => {
+        const active = key === name;
+        node.classList.toggle("is-active", active);
+        node.hidden = !active;
+      });
+      const target = map[name];
+      if (!reduceMotion) {
+        gsap.fromTo(
+          target,
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        );
+      }
+    }
+
+    function renderItem() {
+      const item = ITEMS[index];
+      els.itemNo.textContent = `第 ${index + 1} / ${ITEMS.length} 题`;
+      els.itemText.textContent = item.text;
+      els.btnPrev.disabled = index === 0;
+      els.btnNext.textContent = index === ITEMS.length - 1 ? "查看结果" : "下一题";
+      els.btnNext.disabled = answers[index] === null;
+
+      els.options.innerHTML = "";
+      CHOICES.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.textContent = choice.label;
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", String(answers[index] === choice.value));
+        if (answers[index] === choice.value) btn.classList.add("is-selected");
+        btn.addEventListener("click", () => {
+          if (advancing) return;
+          answers[index] = choice.value;
+          setProgress();
+          // 先标出选中态，再自动跳转
+          els.options.querySelectorAll(".option").forEach((node) => {
+            const selected = node === btn;
+            node.classList.toggle("is-selected", selected);
+            node.setAttribute("aria-checked", String(selected));
+          });
+          els.btnNext.disabled = false;
+          if (!reduceMotion) {
+            gsap.fromTo(btn, { scale: 0.98 }, { scale: 1, duration: 0.16, ease: "power1.out" });
+          }
+          advancing = true;
+          window.setTimeout(() => {
+            advancing = false;
+            goNext();
+          }, reduceMotion ? 0 : 220);
+        });
+        els.options.appendChild(btn);
+      });
+
+      if (!reduceMotion) {
+        gsap.fromTo(
+          [els.itemText, ...els.options.children],
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04, ease: "power2.out" },
+        );
+      }
+    }
+
+    function goNext() {
+      if (answers[index] === null) return;
+      if (index < ITEMS.length - 1) {
+        index += 1;
+        renderItem();
+        return;
+      }
+      if (answers.some((v) => v === null)) {
+        index = answers.findIndex((v) => v === null);
+        renderItem();
+        return;
+      }
+      setProgress();
+      revealResult();
+    }
+
+    function revealResult() {
+      resultPayload = computeResult();
+      const { score, level, explain, finishedAt, items } = resultPayload;
+      els.scoreLevel.textContent = level;
+      els.scoreExplain.textContent = explain;
+      els.rawSum.textContent = String(items.reduce((s, row) => s + row.raw, 0));
+      els.finishedAt.textContent = new Date(finishedAt).toLocaleString("zh-CN");
+      try {
+        appendRecord(resultPayload);
+        els.saveStatus.textContent = "已保存到本机";
+      } catch (error) {
+        console.error(error);
+        els.saveStatus.textContent = "保存失败";
+      }
+      els.resultJson.textContent = JSON.stringify(resultPayload, null, 2);
+      showScreen("result");
+
+      if (reduceMotion) {
+        els.scoreValue.textContent = String(score);
+        return;
+      }
+
+      const counter = { value: 0 };
+      gsap.to(counter, {
+        value: score,
+        duration: 1.1,
+        ease: "power2.out",
+        onUpdate() {
+          els.scoreValue.textContent = String(Math.round(counter.value));
+        },
+      });
+      gsap.fromTo(
+        [els.scoreLevel, els.scoreExplain, ".stat", "#resultJson"],
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.06, delay: 0.15, ease: "power2.out" },
+      );
+    }
+
+    els.btnStart.addEventListener("click", () => {
+      index = 0;
+      showScreen("item");
+      renderItem();
+      setProgress();
+    });
+
+    els.btnPrev.addEventListener("click", () => {
+      if (index === 0) return;
+      index -= 1;
+      renderItem();
+    });
+
+    els.btnNext.addEventListener("click", () => {
+      if (advancing) return;
+      goNext();
+    });
+
+    els.btnRestart.addEventListener("click", () => {
+      for (let i = 0; i < answers.length; i += 1) answers[i] = null;
+      index = 0;
+      resultPayload = null;
+      els.scoreValue.textContent = "0";
+      showScreen("intro");
+      setProgress();
+    });
+
+    els.btnCopy.addEventListener("click", async () => {
+      if (!resultPayload) return;
+      const text = JSON.stringify(resultPayload, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        els.btnCopy.textContent = "已复制";
+        setTimeout(() => {
+          els.btnCopy.textContent = "复制结果 JSON";
+        }, 1400);
+      } catch (error) {
+        els.btnCopy.textContent = "复制失败，请手动选择";
+        console.error(error);
+      }
+    });
+
+    els.btnDownload.addEventListener("click", () => {
+      if (!resultPayload) return;
+      const stamp = String(resultPayload.finishedAt || "").replace(/[:.]/g, "-");
+      downloadJson(`stai-s_${stamp || Date.now()}.json`, resultPayload);
+    });
+
+    els.btnExportAll.addEventListener("click", () => {
+      const records = loadRecords();
+      if (!records.length) {
+        alert("暂无本地记录可导出");
+        return;
+      }
+      downloadJson(`stai-s_all_${Date.now()}.json`, records);
+    });
+
+    els.btnClearAll.addEventListener("click", () => {
+      if (!loadRecords().length) {
+        alert("暂无本地记录");
+        return;
+      }
+      if (!window.confirm("确认清空本机全部 STAI-S 记录？此操作不可恢复。")) return;
+      saveRecords([]);
+      renderHistory();
+    });
+
+    renderHistory();
+
+    if (!reduceMotion) {
+      gsap.from("#app > .eyebrow, #app > h1, #app > .lead, #screenIntro", {
+        autoAlpha: 0,
+        y: 18,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power2.out",
+      });
+    }
+  </script>
+</body>
+</html>

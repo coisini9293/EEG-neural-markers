@@ -1,0 +1,150 @@
+{
+  "model": "/Volumes/SATECHI/python_project/3-暂结/基于EEG神经标志的音乐风格安抚效应量化研究/学生代码/Useful Results/svm_results/svm_model.joblib",
+  "note": "SVM 训练含 20260720+20260723；三被试中 20260723 与训练重叠，20260725×2 为外部测试",
+  "three_files_5class_accuracy": 0.4791666666666667,
+  "three_files_5class_macro_f1": 0.45205632888247466,
+  "three_files_binary_accuracy": 0.5472222222222223,
+  "heldout_0725_only_5class_accuracy": 0.23541666666666666,
+  "heldout_0725_only_5class_macro_f1": 0.1794172325424041,
+  "heldout_0725_only_binary_accuracy": 0.3333333333333333,
+  "overlap_0723_5class_accuracy": 0.9666666666666667,
+  "overlap_0723_binary_accuracy": 0.975,
+  "confusion_matrix_heldout": {
+    "labels": [
+      "古典钢琴音乐",
+      "正念冥想音乐",
+      "游戏",
+      "激进音乐",
+      "轻电子音乐"
+    ],
+    "matrix": [
+      [
+        28,
+        1,
+        28,
+        0,
+        3
+      ],
+      [
+        4,
+        0,
+        46,
+        4,
+        6
+      ],
+      [
+        119,
+        18,
+        58,
+        3,
+        42
+      ],
+      [
+        37,
+        6,
+        1,
+        1,
+        15
+      ],
+      [
+        9,
+        20,
+        3,
+        2,
+        26
+      ]
+    ]
+  },
+  "classification_report_heldout": {
+    "古典钢琴音乐": {
+      "precision": 0.14213197969543148,
+      "recall": 0.4666666666666667,
+      "f1-score": 0.2178988326848249,
+      "support": 60.0
+    },
+    "正念冥想音乐": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 60.0
+    },
+    "游戏": {
+      "precision": 0.4264705882352941,
+      "recall": 0.24166666666666667,
+      "f1-score": 0.30851063829787234,
+      "support": 240.0
+    },
+    "激进音乐": {
+      "precision": 0.1,
+      "recall": 0.016666666666666666,
+      "f1-score": 0.02857142857142857,
+      "support": 60.0
+    },
+    "轻电子音乐": {
+      "precision": 0.2826086956521739,
+      "recall": 0.43333333333333335,
+      "f1-score": 0.34210526315789475,
+      "support": 60.0
+    },
+    "accuracy": 0.23541666666666666,
+    "macro avg": {
+      "precision": 0.1902422527165799,
+      "recall": 0.2316666666666667,
+      "f1-score": 0.1794172325424041,
+      "support": 480.0
+    },
+    "weighted avg": {
+      "precision": 0.2788278785360977,
+      "recall": 0.23541666666666666,
+      "f1-score": 0.22782725970070467,
+      "support": 480.0
+    }
+  },
+  "per_file": [
+    {
+      "subject": "S02",
+      "file": "eeg_filtered_20260723_151742.csv",
+      "n_samples": 240,
+      "accuracy_5class": 0.9666666666666667,
+      "macro_f1_5class": 0.9601243017128583,
+      "accuracy_binary_mapped": 0.975,
+      "accuracy_game_seconds": 0.9666666666666667,
+      "accuracy_calming_music_seconds": 0.9888888888888889,
+      "pred_relax_rate_game": 0.03333333333333333,
+      "pred_relax_rate_aggressive": 0.03333333333333333,
+      "pred_relax_rate_calming_music": 0.9888888888888889,
+      "in_svm_training_set": true,
+      "class_acc_json": "{\"古典钢琴音乐\": 0.9333333333333333, \"正念冥想音乐\": 1.0, \"游戏\": 0.9666666666666667, \"激进音乐\": 0.9666666666666667, \"轻电子音乐\": 0.9666666666666667}"
+    },
+    {
+      "subject": "S03",
+      "file": "eeg_filtered_20260725_100920.csv",
+      "n_samples": 240,
+      "accuracy_5class": 0.20833333333333334,
+      "macro_f1_5class": 0.14781401676151312,
+      "accuracy_binary_mapped": 0.3,
+      "accuracy_game_seconds": 0.35,
+      "accuracy_calming_music_seconds": 0.32222222222222224,
+      "pred_relax_rate_game": 0.65,
+      "pred_relax_rate_aggressive": 0.9666666666666667,
+      "pred_relax_rate_calming_music": 0.32222222222222224,
+      "in_svm_training_set": false,
+      "class_acc_json": "{\"古典钢琴音乐\": 0.0, \"正念冥想音乐\": 0.0, \"游戏\": 0.35, \"激进音乐\": 0.03333333333333333, \"轻电子音乐\": 0.23333333333333334}"
+    },
+    {
+      "subject": "S04",
+      "file": "eeg_filtered_20260725_142309.csv",
+      "n_samples": 240,
+      "accuracy_5class": 0.2625,
+      "macro_f1_5class": 0.18887768440709615,
+      "accuracy_binary_mapped": 0.36666666666666664,
+      "accuracy_game_seconds": 0.15833333333333333,
+      "accuracy_calming_music_seconds": 0.7555555555555555,
+      "pred_relax_rate_game": 0.8416666666666667,
+      "pred_relax_rate_aggressive": 0.9666666666666667,
+      "pred_relax_rate_calming_music": 0.7555555555555555,
+      "in_svm_training_set": false,
+      "class_acc_json": "{\"古典钢琴音乐\": 0.9333333333333333, \"正念冥想音乐\": 0.0, \"游戏\": 0.13333333333333333, \"激进音乐\": 0.0, \"轻电子音乐\": 0.6333333333333333}"
+    }
+  ]
+}
