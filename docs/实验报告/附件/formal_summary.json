@@ -1,0 +1,159 @@
+{
+  "cost_note": "本次在 coisini 本机跑，单价是否按 AutoDL 同配置尚未冻结，先记 gen_wall_time_sec / GPU 型号，不猜人民币",
+  "gpu": "NVIDIA GeForce RTX 4080 (16GB)",
+  "machine": "coisini",
+  "variant": "acestep-v15-xl-turbo",
+  "attempts": {
+    "T1": 7,
+    "T2": 12
+  },
+  "tech_pass_counts": {
+    "T1D1": 6,
+    "T1D2": 6,
+    "T2D1": 7,
+    "T2D2": 6
+  },
+  "homologous_d_pairs": {
+    "T1": 6,
+    "T2": 5
+  },
+  "homologous_d_master_ids": {
+    "T1": [
+      "Mformal_T1_s3101_43f53cc01a",
+      "Mformal_T1_s3103_836fe81685",
+      "Mformal_T1_s3105_a43c4e4358",
+      "Mformal_T1_s3107_a88ca2a72a",
+      "Mformal_T1_s3111_e70dad35fd",
+      "Mformal_T1_s3113_b79e511685"
+    ],
+    "T2": [
+      "Mformal_T2_s3104_6e4d29637d",
+      "Mformal_T2_s3106_053723a2e2",
+      "Mformal_T2_s3108_1ca2d04c31",
+      "Mformal_T2_s3110_9bbe712c5c",
+      "Mformal_T2_s3118_28e3bbc6d1"
+    ]
+  },
+  "near_envelope_pairs": {
+    "D1": 5,
+    "D2": 5
+  },
+  "near_envelope_list": {
+    "D1": [
+      [
+        "Mformal_T1_s3101_43f53cc01a_D1",
+        "Mformal_T2_s3106_053723a2e2_D1",
+        0.27930788360140113
+      ],
+      [
+        "Mformal_T1_s3103_836fe81685_D1",
+        "Mformal_T2_s3108_1ca2d04c31_D1",
+        0.18843046218630022
+      ],
+      [
+        "Mformal_T1_s3105_a43c4e4358_D1",
+        "Mformal_T2_s3110_9bbe712c5c_D1",
+        0.4328934646967042
+      ],
+      [
+        "Mformal_T1_s3107_a88ca2a72a_D1",
+        "Mformal_T2_s3112_ac87f89544_D1",
+        0.1470015101123785
+      ],
+      [
+        "Mformal_T1_s3111_e70dad35fd_D1",
+        "Mformal_T2_s3117_ba61b3c363_D1",
+        0.5388583791545223
+      ]
+    ],
+    "D2": [
+      [
+        "Mformal_T1_s3101_43f53cc01a_D2",
+        "Mformal_T2_s3104_6e4d29637d_D2",
+        1.0761538766227083
+      ],
+      [
+        "Mformal_T1_s3103_836fe81685_D2",
+        "Mformal_T2_s3108_1ca2d04c31_D2",
+        1.5730279398252982
+      ],
+      [
+        "Mformal_T1_s3105_a43c4e4358_D2",
+        "Mformal_T2_s3106_053723a2e2_D2",
+        0.05956305067747891
+      ],
+      [
+        "Mformal_T1_s3107_a88ca2a72a_D2",
+        "Mformal_T2_s3110_9bbe712c5c_D2",
+        0.8787536025422753
+      ],
+      [
+        "Mformal_T1_s3113_b79e511685_D2",
+        "Mformal_T2_s3119_a072226617_D2",
+        0.43951799753233445
+      ]
+    ]
+  },
+  "failed": [
+    {
+      "master_id": "Mformal_T2_s3102_8b9d966150",
+      "t_label": "T2",
+      "fail_reason": "half_or_double_time",
+      "bpm": 160.71428571428572
+    },
+    {
+      "master_id": "Mformal_T1_s3109_6d7c91bdb7",
+      "t_label": "T1",
+      "fail_reason": "half_or_double_time",
+      "bpm": 119.68085106382979
+    },
+    {
+      "master_id": "Mformal_T2_s3112_ac87f89544",
+      "t_label": "T2",
+      "fail_reason": "partial_or_d_or_lufs",
+      "play_fails": {
+        "D1": null,
+        "D2": "d_out_of_band"
+      }
+    },
+    {
+      "master_id": "Mformal_T2_s3114_0fec5e12da",
+      "t_label": "T2",
+      "fail_reason": "half_or_double_time",
+      "bpm": 39.8936170212766
+    },
+    {
+      "master_id": "Mformal_T2_s3115_466d570570",
+      "t_label": "T2",
+      "fail_reason": "half_or_double_time",
+      "bpm": 156.25
+    },
+    {
+      "master_id": "Mformal_T2_s3116_60bbb1f0f4",
+      "t_label": "T2",
+      "fail_reason": "bpm_out_of_band",
+      "bpm": 53.06603773584906
+    },
+    {
+      "master_id": "Mformal_T2_s3117_ba61b3c363",
+      "t_label": "T2",
+      "fail_reason": "partial_or_d_or_lufs",
+      "play_fails": {
+        "D1": null,
+        "D2": "half_or_double_time"
+      }
+    },
+    {
+      "master_id": "Mformal_T2_s3119_a072226617",
+      "t_label": "T2",
+      "fail_reason": "partial_or_d_or_lufs",
+      "play_fails": {
+        "D1": "d_out_of_band",
+        "D2": null
+      }
+    }
+  ],
+  "formal_complete_tech": true,
+  "human_listening_pending": true,
+  "autodl_hourly_cny": null
+}

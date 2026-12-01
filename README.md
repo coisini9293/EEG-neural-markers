@@ -14,6 +14,7 @@
 | `generation_bench/` | **ACE-Step 1.5 本地部署与冒烟测试** |
 | `ace_step/scripts/` | **实验 A：ACE-Step 台架编排脚本** |
 | `docs/` | 技术规定与方案文档（实验 A/B/C、会议纪要等） |
+| `docs/实验报告/` | 阶段性实验报告与附件（含 ACE-Step 台架阶段报告） |
 | `zzz/` | 本机旧工程整包归档（仅本地，已 gitignore） |
 
 数据、结果与音频默认不进仓库（见 `.gitignore`）；`docs/` 需要入库。
